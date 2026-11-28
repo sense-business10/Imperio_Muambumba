@@ -310,8 +310,6 @@ Os logótipos ficam em `assets/img/logos/`. Enquanto um cliente não tem logóti
 
    | Cliente | Ficheiro |
    |---|---|
-   | Sociedade Mineira do Chitotolo | `chitotolo.png` |
-   | Instituto Politécnico do Lucapa | `ip-lucapa.png` |
    | Fábrica de Oxigénio da Lunda Norte | `fabrica-oxigenio.png` |
 
 2. Em `index.html`, na secção "Onde já trabalhámos", troque `<span class="cliente-inicial" …>…</span>` desse cliente por `<img src="assets/img/logos/NOME.png" alt="Logótipo NOME" loading="lazy">`.
