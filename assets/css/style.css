@@ -213,7 +213,9 @@ button { font: inherit; }
   .menu-aberto .menu-botao .i-fechar { display: inline; }
   .menu-aberto .topo, .menu-aberto .pagina-inicio .topo { background: #16181B; border-bottom-color: rgba(255,255,255,.08); }
   .menu-aberto .whatsapp { display: none; }
-  .menu-aberto .topo { backdrop-filter: none !important; }
+  .menu-aberto .topo { backdrop-filter: none !important; position: fixed; left: 0; right: 0; top: 0; }
+  html.menu-aberto body { padding-top: var(--topo-altura); }
+  html.menu-aberto.pagina-inicio body, html.menu-aberto body.pagina-inicio { padding-top: 0; }
 
   .menu {
     position: fixed; left: 0; right: 0; top: var(--topo-altura); bottom: 0; z-index: 49;
@@ -233,6 +235,11 @@ button { font: inherit; }
   .menu-extra { display: block; }
   .menu > li.menu-extra > a:not(.btn) { font-family: var(--f-texto); font-weight: 500; font-size: 16px; color: #B7BBBE; padding: 13px 2px; }
   .menu > li.menu-extra:first-of-type { margin-top: 18px; }
+  @media (max-height: 720px) {
+    .menu > li > a:not(.btn) { padding-block: 12px; font-size: 24px; }
+    .menu > li.menu-extra > a:not(.btn) { padding-block: 10px; }
+    .menu > li.menu-extra:first-of-type { margin-top: 10px; }
+  }
   .menu-extra .btn { display: flex; margin-top: 22px; justify-content: center; min-height: 54px; color: #1F1A15; border-bottom: 0; font-size: 17px; }
 }
 
@@ -484,7 +491,7 @@ button { font: inherit; }
 .filtro span { margin-left: 6px; font-size: 13px; opacity: .65; }
 
 /* Visor de fotografias --------------------------------------------------- */
-html.bloqueado, html.bloqueado body { overflow: hidden; }
+html.bloqueado { overflow: hidden; }
 .visor {
   width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: #0E0F11; color: var(--branco);
