@@ -436,7 +436,10 @@ button { font: inherit; }
 
 /* EXPO DUNDO ------------------------------------------------------------- */
 .expo { background: var(--laranja); color: #1F1A15; }
-.expo .container { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
+.expo .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+.expo-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.expo-foto { margin: 0; }
+.expo-foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%); box-shadow: 0 24px 50px rgba(60,28,0,.25); }
 .expo-nome { font-family: var(--f-display); font-weight: 900; font-size: clamp(64px, 10vw, 150px); line-height: .8; }
 .expo p { font-size: 18px; font-weight: 500; max-width: 46ch; }
 .expo .rotulo { display: block; font-weight: 600; font-size: 15px; margin-bottom: 12px; }
@@ -788,8 +791,15 @@ html.bloqueado, html.bloqueado body { overflow: hidden; }
 
 .grelha-reclames { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grelha-sinaletica { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grelha-stands { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.grelha-stands { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.grelha-stands .stands-destaque { grid-column: span 2; }
+.grelha-stands .stands-principal { grid-column: span 2; display: flex; }
+.grelha-stands .stands-principal .obra { flex: 1; }
+.grelha-stands .stands-principal .obra-moldura { aspect-ratio: auto; flex: 1; min-height: 320px; }
 .grelha-stands .obra-moldura { aspect-ratio: 4 / 3; }
+.stands-lista { list-style: none; display: grid; gap: 8px; margin: 6px 0 4px; }
+.stands-lista li { position: relative; padding-left: 20px; font-size: 15px; color: #C9CDD0; }
+.stands-lista li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; background: var(--laranja); transform: rotate(45deg); }
 .grelha-placas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grelha-reclames .obra-moldura { aspect-ratio: 4 / 3; }
 .grelha-sinaletica .obra-moldura { aspect-ratio: 4 / 5; }
@@ -814,7 +824,9 @@ html.bloqueado, html.bloqueado body { overflow: hidden; }
   .seccoes-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seccao-cartao { aspect-ratio: 4 / 3; }
   .grelha-reclames, .grelha-placas, .grelha-sinaletica { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grelha-stands { grid-template-columns: minmax(0, 1fr); }
+  .grelha-stands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grelha-stands .stands-destaque, .grelha-stands .stands-principal { grid-column: 1 / -1; }
+  .grelha-stands .stands-principal .obra-moldura { min-height: 0; aspect-ratio: 3 / 2; }
 }
 @media (max-width: 600px) {
   .seccoes-cartoes { grid-template-columns: minmax(0, 1fr); }

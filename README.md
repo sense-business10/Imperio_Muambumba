@@ -6,7 +6,7 @@
 
 **Paixão pela entrega**
 
-Site oficial da IMPERIO MUAMBUMBA, empresa angolana de serviços integrados com sede no Dundo, Lunda-Norte.
+Site oficial da IMPERIO MUAMBUMBA, empresa angolana de serviços integrados que trabalha com clientes em todo o país.
 
 [Ver o site](https://sense-business10.github.io/Imperio_Muambumba/) ·
 [Reportar um problema](https://github.com/sense-business10/Imperio_Muambumba/issues)
@@ -35,7 +35,7 @@ Site oficial da IMPERIO MUAMBUMBA, empresa angolana de serviços integrados com 
 
 ## Sobre o projecto
 
-A IMPERIO MUAMBUMBA presta serviços de concepção, fornecimento e execução de projectos para os sectores público, privado, empresarial e institucional. Este site apresenta a empresa, as suas seis áreas de actuação e obras reais executadas na Lunda-Norte, e serve de canal directo para pedidos de orçamento.
+A IMPERIO MUAMBUMBA presta serviços de concepção, fornecimento e execução de projectos para os sectores público, privado, empresarial e institucional. Este site apresenta a empresa, as suas seis áreas de actuação e obras reais executadas em Angola, e serve de canal directo para pedidos de orçamento.
 
 **Objectivos do site**
 
