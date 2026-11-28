@@ -63,6 +63,15 @@
     });
   }
 
+  /* Catálogo do rodapé: fechado em telemóvel, aberto em ecrãs maiores ---- */
+  var catalogo = document.querySelectorAll(".trabalho");
+  var ecraPequeno = window.matchMedia("(max-width: 600px)");
+  function ajustarCatalogo() {
+    catalogo.forEach(function (d) { d.open = !ecraPequeno.matches; });
+  }
+  ajustarCatalogo();
+  if (ecraPequeno.addEventListener) ecraPequeno.addEventListener("change", ajustarCatalogo);
+
   /* Ano no rodapé -------------------------------------------------------- */
   document.querySelectorAll("[data-ano]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

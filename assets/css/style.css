@@ -336,6 +336,11 @@ button { font: inherit; }
 .mvv-valores { list-style: none; display: grid; gap: 4px; font-size: 17.5px; color: var(--grafite-2); }
 .mvv-arcos { position: absolute; left: 0; bottom: 0; width: min(50%, 720px); height: auto; z-index: 0; }
 @media (max-width: 860px) {
+  .mvv-grelha { gap: 28px 24px; }
+  .mvv-item h3 { font-size: 24px; }
+  .mvv-item p, .mvv-valores { font-size: 15.5px; }
+}
+@media (max-width: 640px) {
   .mvv-grelha { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin: 0 auto; }
 }
 
@@ -779,7 +784,6 @@ button { font: inherit; }
 @media (max-width: 1060px) {
   .servicos-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .obras-3, .obras-v { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rodape-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .hero-grelha, .dividido, .expo .container, .contacto-grelha, .area { grid-template-columns: minmax(0, 1fr); }
@@ -799,6 +803,125 @@ button { font: inherit; }
   .letreiro { font-size: 12vw; }
   .whatsapp { padding: 14px; }
 }
+
+/* Topo com fotografia nas páginas internas ------------------------------ */
+.pagina-foto { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px); }
+.pagina-foto .titulo-1 { max-width: 18ch; }
+.pedido-topo .indice-areas a { color: var(--branco); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); }
+.pedido-topo .indice-areas a:hover { border-color: var(--branco); background: rgba(255,255,255,.1); color: var(--branco); }
+
+/* Catálogo do rodapé: em telemóvel cada coluna abre e fecha */
+.trabalho summary { list-style: none; cursor: default; }
+.trabalho summary::-webkit-details-marker { display: none; }
+@media (min-width: 601px) { .trabalho summary { pointer-events: none; } }
+
+/* ========================================================================
+   Telemóvel (≤ 600 px) e tablet (≤ 960 px): ajustes finos
+   ======================================================================== */
+@media (max-width: 960px) {
+  .secao { padding-block: clamp(56px, 10vw, 80px); }
+  .cabecalho-secao { margin-bottom: 32px; }
+  .area { padding-block: 48px; scroll-margin-top: 90px; }
+  .instituicoes ul { border-left: 0; }
+  .instituicoes li { border-right: 0; padding: 18px 0; font-size: 21px; }
+  .cta .container { align-items: stretch; }
+}
+
+@media (max-width: 600px) {
+  :root { --margem: 20px; --corte: 20px; }
+  body { font-size: 16px; }
+  .titulo-1 { font-size: clamp(38px, 11vw, 48px); line-height: 1; }
+  .titulo-2 { font-size: clamp(30px, 8.6vw, 38px); }
+  .lead { font-size: 17px; }
+
+  /* cabeçalho */
+  .nav { min-height: 68px; gap: 12px; }
+  .marca img { width: 38px; height: 32px; }
+  .marca-nome b { font-size: 13.5px; letter-spacing: .28em; }
+  .marca-nome span { font-size: 11px; }
+  .menu { max-height: calc(100svh - 68px); overflow-y: auto; }
+
+  /* hero */
+  .hero-ff-conteudo { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .hero-sobre { font-size: 12px; margin-bottom: 14px; }
+  .hero-sobre::before { width: 24px; }
+  .hero-titulo { font-size: clamp(44px, 13vw, 60px); margin-bottom: 16px; }
+  .hero-slogan { font-size: 16px; margin-bottom: 24px; }
+  .hero-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-acoes .btn { justify-content: center; padding-inline: 12px; }
+
+  /* missão, visão e valores */
+  .mvv { padding-block: 56px 96px; }
+  .mvv-grelha { gap: 28px; }
+  .mvv-item { padding-bottom: 24px; }
+  .mvv-item svg { width: 44px; height: 44px; margin-bottom: 14px; }
+  .mvv-item h3 { font-size: 24px; margin-bottom: 10px; }
+  .mvv-item p, .mvv-valores { font-size: 16px; }
+  .mvv-arcos { width: 90%; }
+
+  /* o que fazemos */
+  .srv-cabeca .lead { margin-bottom: 16px; }
+  .srv-linha { padding: 20px 0; gap: 6px; }
+  .srv-nome { font-size: 22px; }
+  .srv-desc { font-size: 15px; }
+
+  /* obras e filtros: uma linha que desliza na horizontal */
+  .filtros, .indice-areas {
+    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
+    margin-inline: calc(var(--margem) * -1); padding-inline: var(--margem); padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filtros::-webkit-scrollbar, .indice-areas::-webkit-scrollbar { display: none; }
+  .filtro, .indice-areas a { flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; }
+  .obras-grelha { gap: 28px; }
+  .obra figcaption strong { font-size: 16px; }
+  .obras-v .obra-moldura { aspect-ratio: 1 / 1; }
+
+  /* EXPO */
+  .expo-nome { font-size: clamp(56px, 18vw, 80px); }
+  .expo p { font-size: 16px; }
+
+  /* serviços (página) */
+  .area-cabeca svg { width: 40px; height: 40px; margin-bottom: 12px; }
+  .area-lista li { padding-block: 13px; }
+  .area-foto img { height: 220px; }
+
+  /* empresa */
+  .dividido { gap: 28px; }
+  .citacao { font-size: 27px; }
+
+  /* faixa de contacto */
+  .cta .hero-acoes { grid-template-columns: 1fr; }
+  .cta .btn { justify-content: center; }
+
+  /* formulários */
+  .pedido-grelha { margin-top: -56px; }
+  .pedido-cartao { padding: 26px 20px; }
+  .chips-lista { gap: 6px; }
+  .chip span { font-size: 14px; padding: 8px 12px; }
+  .pedido-bloco { padding: 22px 20px; }
+  .btn-google { width: 100%; min-width: 0; }
+
+  /* rodapé compacto */
+  .rodape .container { padding-block: 48px 24px; }
+  .rodape-trabalhos { padding-bottom: 32px; margin-bottom: 36px; }
+  .rodape .rodape-trabalhos h2 { font-size: 26px; margin-bottom: 8px; }
+  .trabalhos-grelha { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .trabalho { border-bottom: 1px solid #36393E; }
+  .trabalho summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; }
+  .trabalho summary::after { content: "+"; font-size: 22px; color: var(--laranja-claro); transition: transform .25s; }
+  .trabalho[open] summary::after { transform: rotate(45deg); }
+  .trabalho h3 { border: 0; padding: 0; margin: 0; font-size: 19px; }
+  .trabalho ul { padding-bottom: 16px; }
+  .rodape-grelha { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .rodape-grelha > div:first-child { grid-column: 1 / -1; }
+  .rodape-base { flex-direction: column; margin-top: 36px; padding-bottom: 64px; }
+
+  /* WhatsApp: botão redondo, acima da barra do iPhone */
+  .whatsapp { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; border-radius: 50%; }
+  .whatsapp svg { width: 28px; height: 28px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .letreiro { animation: none; color: var(--laranja); }
