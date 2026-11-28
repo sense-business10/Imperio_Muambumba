@@ -294,13 +294,27 @@ Para servir o site em `www.imperiolnorte.co.ao`:
 
 **Adicionar uma obra**
 
-A página Obras está organizada em três secções: **Reclames e letreiros**, **Sinalética** e **Placas de inauguração**. A página inicial mostra um cartão por secção.
+A página Obras está organizada em quatro secções: **Reclames e letreiros**, **Sinalética**, **Placas de inauguração** e **Stands e eventos**. A página inicial mostra um cartão por secção.
 
 1. Coloque a fotografia em `assets/img/` (JPG, até 1400 px de largura).
-2. Em `obras.html`, dentro da secção certa (`id="reclames"`, `id="sinaletica"` ou `id="placas"`), copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo, o título e a descrição.
+2. Em `obras.html`, dentro da secção certa (`id="reclames"`, `id="sinaletica"`, `id="placas"` ou `id="stands"`), copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo, o título e a descrição.
 3. Actualize o número de trabalhos na barra de secções, no topo da página Obras, e no cartão da página inicial.
 
 Na secção Placas, a primeira placa aparece em destaque (maior).
+
+**Logótipos dos clientes ("Onde já trabalhámos")**
+
+Os logótipos ficam em `assets/img/logos/`. Enquanto um cliente não tem logótipo, o site mostra as iniciais. Para pôr o logótipo:
+
+1. Guarde o ficheiro em PNG (fundo transparente ou branco, até 400 px) com o nome indicado:
+
+   | Cliente | Ficheiro |
+   |---|---|
+   | Sociedade Mineira do Chitotolo | `chitotolo.png` |
+   | Instituto Politécnico do Lucapa | `ip-lucapa.png` |
+   | Fábrica de Oxigénio da Lunda Norte | `fabrica-oxigenio.png` |
+
+2. Em `index.html`, na secção "Onde já trabalhámos", troque `<span class="cliente-inicial" …>…</span>` desse cliente por `<img src="assets/img/logos/NOME.png" alt="Logótipo NOME" loading="lazy">`.
 
 ## Fluxo de trabalho com Git
 

@@ -39,28 +39,35 @@
     });
   }
 
-  /* Menu em telemóvel ---------------------------------------------------- */
+  /* Menu em telemóvel ----------------------------------------------------
+     Ocupa o ecrã; enquanto está aberto, só o menu funciona: a página por
+     trás deixa de fazer scroll e de receber cliques ou foco (inert). */
   var botao = document.querySelector(".menu-botao");
   var menu = document.getElementById("menu-principal");
+  var raiz = document.documentElement;
+  function definirFundoInerte(sim) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el.classList.contains("topo") || el.tagName === "SCRIPT") return;
+      if (sim) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+    });
+  }
+  function abrirMenu(sim) {
+    if (!menu || !botao) return;
+    menu.classList.toggle("aberto", sim);
+    raiz.classList.toggle("menu-aberto", sim);
+    raiz.classList.toggle("bloqueado", sim);
+    botao.setAttribute("aria-expanded", sim ? "true" : "false");
+    botao.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+    definirFundoInerte(sim);
+    if (sim) { var primeiro = menu.querySelector("a"); if (primeiro) primeiro.focus({ preventScroll: true }); }
+  }
   if (botao && menu) {
-    botao.addEventListener("click", function () {
-      var aberto = menu.classList.toggle("aberto");
-      botao.setAttribute("aria-expanded", aberto ? "true" : "false");
-      botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-    });
-    menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        menu.classList.remove("aberto");
-        botao.setAttribute("aria-expanded", "false");
-      }
-    });
+    botao.addEventListener("click", function () { abrirMenu(!menu.classList.contains("aberto")); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) abrirMenu(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.classList.contains("aberto")) {
-        menu.classList.remove("aberto");
-        botao.setAttribute("aria-expanded", "false");
-        botao.focus();
-      }
+      if (e.key === "Escape" && menu.classList.contains("aberto")) { abrirMenu(false); botao.focus(); }
     });
+    window.matchMedia("(min-width: 961px)").addEventListener("change", function (m) { if (m.matches) abrirMenu(false); });
   }
 
   /* Catálogo do rodapé: fechado em telemóvel, aberto em ecrãs maiores ---- */
@@ -146,22 +153,38 @@
     document.querySelectorAll(".obras-seccao").forEach(function (s) { obsSec.observe(s); });
   }
 
-  /* Ampliar fotografia (lightbox) --------------------------------------- */
-  var caixa = document.getElementById("lightbox");
-  if (caixa && typeof caixa.showModal === "function") {
-    var img = caixa.querySelector("img");
-    var legenda = caixa.querySelector("p");
-    document.querySelectorAll("[data-ampliar]").forEach(function (b) {
+  /* Visor de fotografias ------------------------------------------------
+     Mostra apenas a fotografia em que se clicou. Fecha com Esc, botão ou
+     clique fora; a página por trás fica parada e o foco volta à foto. */
+  var visor = document.getElementById("lightbox");
+  var gatilhos = document.querySelectorAll("[data-ampliar]");
+  if (visor && typeof visor.showModal === "function" && gatilhos.length) {
+    var vImg = visor.querySelector(".visor-img");
+    var vTit = visor.querySelector(".visor-legenda strong");
+    var vSub = visor.querySelector(".visor-legenda span");
+    var origem = null;
+    gatilhos.forEach(function (b) {
       b.addEventListener("click", function () {
+        var fig = b.closest("figure");
         var foto = b.querySelector("img");
-        img.src = foto.currentSrc || foto.src;
-        img.alt = foto.alt;
-        legenda.textContent = b.getAttribute("data-ampliar");
-        caixa.showModal();
+        origem = b;
+        vImg.src = foto.currentSrc || foto.src;
+        vImg.alt = foto.alt;
+        vTit.textContent = fig && fig.querySelector("figcaption strong") ? fig.querySelector("figcaption strong").textContent : "";
+        vSub.textContent = fig && fig.querySelector("figcaption span") ? fig.querySelector("figcaption span").textContent : "";
+        raiz.classList.add("bloqueado");
+        visor.showModal();
       });
     });
-    caixa.querySelector(".lightbox-fechar").addEventListener("click", function () { caixa.close(); });
-    caixa.addEventListener("click", function (e) { if (e.target === caixa) caixa.close(); });
+    visor.querySelector(".visor-fechar").addEventListener("click", function () { visor.close(); });
+    visor.addEventListener("click", function (e) {
+      if (e.target === visor || e.target.classList.contains("visor-palco")) visor.close();
+    });
+    visor.addEventListener("close", function () {
+      raiz.classList.remove("bloqueado");
+      vImg.removeAttribute("src");
+      if (origem) origem.focus({ preventScroll: true });
+    });
   }
 
   /* Formulário de pedido --------------------------------------------------

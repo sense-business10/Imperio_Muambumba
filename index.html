@@ -66,7 +66,7 @@
       </div>
       <a class="btn btn-primario topo-cta" href="contacto.html#pedido">Pedir orçamento</a>
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="i-abrir" d="M3 7h18M3 12h18M3 17h18"/><path class="i-fechar" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
   </div>
@@ -117,35 +117,52 @@
 
 <section class="secao srv" aria-labelledby="servicos-titulo">
   <div class="container">
-    <div class="srv-cabeca">
+    <div class="cabecalho-secao">
       <h2 class="titulo-2" id="servicos-titulo">O que fazemos</h2>
       <p class="lead">Seis áreas de actuação, coordenadas por uma só equipa.</p>
-      <a class="link-seta" href="servicos.html">Todos os serviços</a>
     </div>
-    <ul class="srv-lista">
-      <li><a class="srv-linha" data-revelar href="servicos.html#urbanismo">
-        <span class="srv-nome">Urbanismo, Paisagismo e Mobiliário Urbano</span>
-        <span class="srv-desc">Espaços públicos mais cuidados, do jardim ao mobiliário.</span>
+    <ul class="srv-cartoes">
+      <li><a class="srv-cartao" data-revelar href="servicos.html#urbanismo">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5c0 2.5 2 4.5 5 4.5s5-2 5-4.5a5 5 0 0 0-5-5Z"/><path d="M12 12.5V21"/><path d="M3 21h18"/><path d="M4 17h5M4 17v4M9 17v4"/><path d="M15 17h5M15 17v4M20 17v4"/></svg></span>
+        <h3>Urbanismo, Paisagismo e Mobiliário Urbano</h3>
+        <p>Espaços públicos mais cuidados, do jardim ao mobiliário.</p>
+        <ul><li>Requalificação e valorização de espaços públicos</li><li>Produção e instalação de mobiliário urbano</li><li>Bancos, floreiras, papeleiras, pórticos e sinalética</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
-      <li><a class="srv-linha" data-revelar href="servicos.html#fachadas">
-        <span class="srv-nome">Fachadas e Revestimentos</span>
-        <span class="srv-desc">Revestimento em Alucobond/ACM, letreiros e reclames luminosos.</span>
+      <li><a class="srv-cartao" data-revelar href="servicos.html#fachadas">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+        <h3>Fachadas e Revestimentos</h3>
+        <p>Revestimento em Alucobond/ACM, letreiros e reclames luminosos.</p>
+        <ul><li>Revestimento de fachadas em Alucobond/ACM</li><li>Fachadas comerciais e institucionais</li><li>Letreiros, reclames luminosos e estruturas metálicas</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
-      <li><a class="srv-linha" data-revelar href="servicos.html#branding">
-        <span class="srv-nome">Branding e Indústria Gráfica</span>
-        <span class="srv-desc">Identidade visual, impressão digital e materiais promocionais.</span>
+      <li><a class="srv-cartao" data-revelar href="servicos.html#branding">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><path d="M6 14h12v7H6z"/><path d="M17 12h.01"/></svg></span>
+        <h3>Branding e Indústria Gráfica</h3>
+        <p>Identidade visual, impressão digital e materiais promocionais.</p>
+        <ul><li>Identidade visual, publicidade e comunicação</li><li>Impressão digital, sinalética e personalização</li><li>Produção de materiais gráficos e promocionais</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
-      <li><a class="srv-linha" data-revelar href="servicos.html#eventos">
-        <span class="srv-nome">Eventos e Produção</span>
-        <span class="srv-desc">Feiras, exposições, palcos e eventos institucionais.</span>
+      <li><a class="srv-cartao" data-revelar href="servicos.html#eventos">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 20V11l8-6 8 6v9"/><path d="M9 20v-5h6v5"/><path d="M12 5V2"/></svg></span>
+        <h3>Eventos e Produção</h3>
+        <p>Feiras, exposições, palcos e eventos institucionais.</p>
+        <ul><li>Feiras, exposições e eventos corporativos</li><li>Montagem de palcos, estruturas e decoração</li><li>Produção e gestão de eventos institucionais</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
-      <li><a class="srv-linha" data-revelar href="servicos.html#academia">
-        <span class="srv-nome">Imperio Academia</span>
-        <span class="srv-desc">Formação profissional, liderança e empreendedorismo.</span>
+      <li><a class="srv-cartao" data-revelar href="servicos.html#academia">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+        <h3>Imperio Academia</h3>
+        <p>Formação profissional, liderança e empreendedorismo.</p>
+        <ul><li>Formação profissional e capacitação</li><li>Liderança, gestão e empreendedorismo</li><li>Desenvolvimento de competências</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
-      <li><a class="srv-linha" data-revelar href="servicos.html#servicos">
-        <span class="srv-nome">Serviços e Gestão de Projectos</span>
-        <span class="srv-desc">Consultoria, fornecimento e execução de projectos.</span>
+      <li><a class="srv-cartao" data-revelar href="servicos.html#servicos">
+        <span class="srv-icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17"/><path d="M9 4V2h6v2"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span>
+        <h3>Serviços e Gestão de Projectos</h3>
+        <p>Consultoria, fornecimento e execução de projectos.</p>
+        <ul><li>Consultoria e assessoria empresarial</li><li>Gestão e execução de projectos</li><li>Fornecimento de equipamentos e materiais</li></ul>
+        <span class="srv-mais">Saber mais</span>
       </a></li>
     </ul>
   </div>
@@ -159,7 +176,7 @@
       <p class="lead">Cada situação, uma entrega. Veja exemplos por tipo de trabalho.</p>
     </div>
     <div class="seccoes-cartoes">
-      <a class="seccao-cartao" data-revelar href="obras.html#reclames"><img src="assets/img/faculdade-direito.jpg" alt="" style="object-position:center 25%" loading="lazy"><span class="seccao-cartao-texto"><strong>Reclames e letreiros</strong><span>Reclames luminosos, letras 3D e letreiros de fachada, da produção à instalação e manutenção.</span><span class="seccao-cartao-link">Ver 6 trabalhos</span></span></a><a class="seccao-cartao" data-revelar href="obras.html#sinaletica"><img src="assets/img/endiama-fachada.jpg" alt="" style="object-position:center" loading="lazy"><span class="seccao-cartao-texto"><strong>Sinalética</strong><span>Identificação de edifícios, marcos e espaços, para orientar e dar presença a cada lugar.</span><span class="seccao-cartao-link">Ver 2 trabalhos</span></span></a><a class="seccao-cartao" data-revelar href="obras.html#placas"><img src="assets/img/placa-sagrada-esperanca.jpg" alt="" style="object-position:center" loading="lazy"><span class="seccao-cartao-texto"><strong>Placas de inauguração</strong><span>Placas em acrílico e metal dourado para inaugurações institucionais e empresariais.</span><span class="seccao-cartao-link">Ver 5 trabalhos</span></span></a>
+      <a class="seccao-cartao" data-revelar href="obras.html#reclames"><img src="assets/img/faculdade-direito.jpg" alt="" style="object-position:center 25%" loading="lazy"><span class="seccao-cartao-texto"><strong>Reclames e letreiros</strong><span>Reclames luminosos, letras 3D e letreiros de fachada, da produção à instalação e manutenção.</span><span class="seccao-cartao-link">Ver 8 trabalhos</span></span></a><a class="seccao-cartao" data-revelar href="obras.html#sinaletica"><img src="assets/img/totem-hospital.jpg" alt="" style="object-position:center 30%" loading="lazy"><span class="seccao-cartao-texto"><strong>Sinalética</strong><span>Totens, placas de identificação e sinalética de fachada para orientar quem visita cada espaço.</span><span class="seccao-cartao-link">Ver 3 trabalhos</span></span></a><a class="seccao-cartao" data-revelar href="obras.html#placas"><img src="assets/img/placa-sagrada-esperanca.jpg" alt="" style="object-position:center" loading="lazy"><span class="seccao-cartao-texto"><strong>Placas de inauguração</strong><span>Placas em acrílico e metal dourado para inaugurações institucionais e empresariais.</span><span class="seccao-cartao-link">Ver 5 trabalhos</span></span></a><a class="seccao-cartao" data-revelar href="obras.html#stands"><img src="assets/img/stand-chitotolo.jpg" alt="" style="object-position:center 40%" loading="lazy"><span class="seccao-cartao-texto"><strong>Stands e eventos</strong><span>Stands de exposição, montagem de estruturas e produção de eventos.</span><span class="seccao-cartao-link">Ver 1 trabalhos</span></span></a>
     </div>
   </div>
 </section>
@@ -174,28 +191,25 @@
   </div>
 </section>
 
-<section class="secao instituicoes" aria-labelledby="inst-titulo">
+<section class="secao clientes" aria-labelledby="inst-titulo">
   <div class="container">
     <div class="cabecalho-secao">
       <h2 class="titulo-2" id="inst-titulo">Onde já trabalhámos</h2>
-      <p class="lead">Algumas das instituições e empresas para quem produzimos e instalámos trabalhos.</p>
+      <p class="lead">Instituições e empresas que confiaram na nossa equipa.</p>
     </div>
-    <ul>
-      <li data-revelar>Endiama</li>
-      <li data-revelar>Tribunal de Comarca do Chitato</li>
-      <li data-revelar>Hospital Sanatório Provincial da Lunda Norte</li>
-      <li data-revelar>Instituto Politécnico do Lucapa</li>
-      <li data-revelar>ZAP Dundo</li>
-      <li data-revelar>Fábrica de Oxigénio da Lunda Norte</li>
+    <ul class="clientes-grelha">
+      <li class="cliente" data-revelar><div class="cliente-logo"><img src="assets/img/logos/endiama.png" alt="Logótipo Endiama" loading="lazy"></div><h3>Endiama</h3><p>Placas de inauguração, letreiros de fachada e sinalética para centros de formação e estágio.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><img src="assets/img/logos/universidade-lueji.png" alt="Logótipo Universidade Lueji A’Nkonde" loading="lazy"></div><h3>Universidade Lueji A’Nkonde</h3><p>Reclame luminoso e sinalética interior da Faculdade de Direito.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><img src="assets/img/logos/hospital-sanatorio.png" alt="Logótipo Hospital Sanatório Provincial da Lunda Norte" loading="lazy"></div><h3>Hospital Sanatório Provincial da Lunda Norte</h3><p>Letreiro em letras 3D e totem de sinalética direccional.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><img src="assets/img/logos/tribunal-chitato.png" alt="Logótipo Tribunal de Comarca do Chitato" loading="lazy"></div><h3>Tribunal de Comarca do Chitato</h3><p>Letras 3D luminosas na fachada principal.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><img src="assets/img/logos/zap.png" alt="Logótipo ZAP" loading="lazy"></div><h3>ZAP</h3><p>Reclame em perfil de alumínio para a loja do Dundo.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><span class="cliente-inicial" aria-hidden="true">SMC</span></div><h3>Sociedade Mineira do Chitotolo</h3><p>Stand de exposição com balcão e painéis impressos.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><span class="cliente-inicial" aria-hidden="true">IPL</span></div><h3>Instituto Politécnico do Lucapa</h3><p>Placa de inauguração do instituto.</p></li><li class="cliente" data-revelar><div class="cliente-logo"><span class="cliente-inicial" aria-hidden="true">FOL</span></div><h3>Fábrica de Oxigénio da Lunda Norte</h3><p>Placa de inauguração da fábrica.</p></li>
     </ul>
   </div>
 </section>
 
 </main>
-<dialog class="lightbox" id="lightbox" aria-label="Fotografia ampliada">
-  <button class="lightbox-fechar" type="button" aria-label="Fechar">×</button>
-  <img alt="">
-  <p></p>
+<dialog class="visor" id="lightbox" aria-label="Fotografia ampliada">
+  <div class="visor-barra">
+    <button class="visor-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="visor-palco"><img class="visor-img" alt=""></div>
+  <div class="visor-legenda"><strong></strong><span></span></div>
 </dialog>
 <section class="cta secao" aria-labelledby="cta-titulo">
   <div class="container">
