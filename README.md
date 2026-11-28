@@ -4,7 +4,7 @@
 
 # Império Muambumba — Website institucional
 
-**Um contacto, uma solução.**
+**Paixão pela entrega**
 
 Site oficial da IMPERIO MUAMBUMBA, empresa angolana de serviços integrados com sede no Dundo, Lunda-Norte.
 
@@ -84,13 +84,13 @@ Imperio_Muambumba/
 
 | Página | Conteúdo principal |
 |---|---|
-| **Início** | Hero com o letreiro da marca e a colagem do portfólio; missão, visão e valores; serviços; processo de trabalho; obras recentes; EXPO DUNDO; instituições onde a empresa trabalhou |
+| **Início** | Hero com fotografias das obras em ecrã inteiro; missão, visão e valores; serviços; processo de trabalho; obras recentes; EXPO DUNDO; instituições onde a empresa trabalhou |
 | **Empresa** | Apresentação institucional, breve historial, missão/visão/valores e compromisso |
 | **Serviços** | As seis áreas, cada uma com a lista de serviços e, quando existe, uma fotografia |
 | **Obras** | Galeria filtrável por tipo de trabalho, com ampliação das fotografias |
 | **Contacto** | Formulário de orçamento, telefones, email, morada e mapa do Dundo |
 
-Todas as páginas partilham o mesmo cabeçalho (faixa de contactos + menu fixo), a chamada para acção "Um contacto, uma solução." e o rodapé com o catálogo *Nossos trabalhos*.
+Todas as páginas partilham o mesmo cabeçalho (faixa de contactos + menu fixo), a chamada para acção com o slogan "Paixão pela entrega" e o rodapé com o catálogo *Nossos trabalhos*.
 
 ### Componentes interactivos (`assets/js/main.js`)
 
@@ -98,10 +98,10 @@ Todas as páginas partilham o mesmo cabeçalho (faixa de contactos + menu fixo),
 |---|---|
 | **Altura do hero** | Mede o cabeçalho e guarda-o em `--topo-altura`, para o hero ocupar exactamente o ecrã |
 | **Menu móvel** | Abaixo de 920 px o menu recolhe num botão; fecha com `Esc` ou ao escolher um link |
-| **Obras em destaque** | Cartão sobre a colagem do hero que roda quatro obras a cada 6 s; pára ao passar o rato ou com o botão de pausa |
-| **Filtro de obras** | Botões *Letreiros*, *Fachadas* e *Placas* mostram/ocultam obras pelo atributo `data-categoria` |
+| **Hero** | Fotografias das obras em ecrã inteiro, que mudam sozinhas a cada 6,5 s |
+| **Secções de obras** | Barra fixa com *Reclames e letreiros*, *Sinalética* e *Placas de inauguração*; destaca a secção que está no ecrã |
 | **Lightbox** | Amplia a fotografia com `<dialog>` nativo; fecha com `Esc`, botão ou clique fora |
-| **Formulário** | Valida os campos e abre o email do visitante já preenchido para `geral@imperio.ao` (ver [Formulário](#formulário-de-contacto)) |
+| **Formulário** | Valida os campos e abre o pedido já escrito no **WhatsApp** ou no **email** (ver [Formulário](#formulário-de-contacto)) |
 | **Ano do rodapé** | Actualiza o ano automaticamente |
 
 ### Animações
@@ -117,7 +117,7 @@ Depois disso, só um zoom muito lento na colagem. Quem tem a opção *reduzir mo
 
 ### Formulário de contacto
 
-Por defeito o site não precisa de servidor: ao enviar, abre o programa de email do visitante com o pedido preenchido.
+Por defeito o site não precisa de servidor. O visitante escolhe **Enviar por WhatsApp** (abre a conversa com o número +244 923 568 674 e a mensagem já escrita) ou **Enviar por email** (abre o email para geral@imperio.ao). Só são obrigatórios o nome, o telefone e a descrição.
 
 Para receber os pedidos directamente:
 
@@ -294,12 +294,13 @@ Para servir o site em `www.imperiolnorte.co.ao`:
 
 **Adicionar uma obra**
 
-A página Obras tem duas grelhas uniformes: **fotografias horizontais** (2 colunas, proporção 3:2) e, por baixo, **fotografias verticais ou quadradas** (3 colunas, proporção 4:5). Assim todas as imagens de cada grelha têm o mesmo tamanho.
+A página Obras está organizada em três secções: **Reclames e letreiros**, **Sinalética** e **Placas de inauguração**. A página inicial mostra um cartão por secção.
 
 1. Coloque a fotografia em `assets/img/` (JPG, até 1400 px de largura).
-2. Em `obras.html`, copie um bloco `<figure class="obra">` para a grelha certa: `obras-h` (horizontal) ou `obras-v` (vertical).
-3. Altere a imagem, o texto alternativo, a legenda e a categoria em `data-categoria` (`letreiros`, `fachadas` ou `placas`), e o rótulo `obra-cat` correspondente.
-4. Actualize o número entre parênteses no botão do filtro dessa categoria.
+2. Em `obras.html`, dentro da secção certa (`id="reclames"`, `id="sinaletica"` ou `id="placas"`), copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo, o título e a descrição.
+3. Actualize o número de trabalhos na barra de secções, no topo da página Obras, e no cartão da página inicial.
+
+Na secção Placas, a primeira placa aparece em destaque (maior).
 
 ## Fluxo de trabalho com Git
 
@@ -321,7 +322,7 @@ Para alterações grandes, trabalhe num ramo próprio (`git checkout -b nova-pag
 - [x] Cinco páginas responsivas (Início, Empresa, Serviços, Obras, Contacto)
 - [x] Hero do tamanho do ecrã, com colagem do portfólio animada
 - [x] Missão, visão e valores
-- [x] Galeria de obras com filtro e lightbox
+- [x] Obras por secções: reclames, sinalética e placas de inauguração
 - [x] Formulário de orçamento e botão de WhatsApp
 - [x] Catálogo *Nossos trabalhos* no rodapé
 - [x] Login com conta Google e Área de cliente (falta preencher `firebase-config.js`)

@@ -122,53 +122,29 @@
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
     revelar.forEach(function (el) { obs.observe(el); });
 
-    // Missão, visão e valores
-    var seq = document.querySelector(".mvv[data-sequencia]");
-    var modoFixo = window.matchMedia("(min-width: 861px)");
-    if (seq) {
+    // Missão, visão e valores: aparecem uma de cada vez quando a secção entra no ecrã
+    var mvvGrelha = document.querySelector(".mvv-grelha");
+    if (mvvGrelha) {
       var obsMvv = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-          if (e.isIntersecting && !modoFixo.matches) { e.target.classList.add("visivel"); obsMvv.unobserve(e.target); }
-        });
-      }, { threshold: 0.35 });
-      mvvItens.forEach(function (el) { obsMvv.observe(el); });
-
-      // No computador: cada coluna aparece num terço do percurso de scroll
-      var pedido = false;
-      function actualizarSequencia() {
-        pedido = false;
-        if (!modoFixo.matches) return;
-        var r = seq.getBoundingClientRect();
-        var percurso = seq.offsetHeight - (window.innerHeight - (topo ? topo.offsetHeight : 0));
-        var p = Math.min(1, Math.max(0, -(r.top - (topo ? topo.offsetHeight : 0)) / percurso));
-        mvvItens.forEach(function (el, i) {
-          el.classList.toggle("visivel", p > 0.06 + i * 0.22);
-        });
-      }
-      window.addEventListener("scroll", function () {
-        if (!pedido) { pedido = true; requestAnimationFrame(actualizarSequencia); }
-      }, { passive: true });
-      window.addEventListener("resize", actualizarSequencia);
-      actualizarSequencia();
+        if (!entradas[0].isIntersecting) return;
+        mvvItens.forEach(function (el, i) { setTimeout(function () { el.classList.add("visivel"); }, i * 350); });
+        obsMvv.disconnect();
+      }, { threshold: 0.3 });
+      obsMvv.observe(mvvGrelha);
     }
   }
 
-  /* Filtro de obras ------------------------------------------------------ */
-  var filtros = document.querySelectorAll(".filtro");
-  var obras = document.querySelectorAll(".obra[data-categoria]");
-  filtros.forEach(function (f) {
-    f.addEventListener("click", function () {
-      var cat = f.getAttribute("data-filtro");
-      filtros.forEach(function (x) { x.setAttribute("aria-pressed", x === f ? "true" : "false"); });
-      obras.forEach(function (o) {
-        o.hidden = !(cat === "todas" || o.getAttribute("data-categoria") === cat);
+  /* Obras: destaca a secção visível na barra de navegação ---------------- */
+  var navLinks = document.querySelectorAll(".seccoes-nav a");
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var obsSec = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("ativa", a.getAttribute("href") === "#" + e.target.id); });
       });
-      // esconde um grupo (horizontais / verticais) se ficar sem obras
-      document.querySelectorAll(".obras-grupo").forEach(function (g) {
-        g.hidden = !g.querySelector(".obra:not([hidden])");
-      });
-    });
-  });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll(".obras-seccao").forEach(function (s) { obsSec.observe(s); });
+  }
 
   /* Ampliar fotografia (lightbox) --------------------------------------- */
   var caixa = document.getElementById("lightbox");
@@ -188,27 +164,39 @@
     caixa.addEventListener("click", function (e) { if (e.target === caixa) caixa.close(); });
   }
 
-  /* Formulário de contacto ----------------------------------------------
-     Sem servidor: abre o email do visitante já preenchido.
-     Para receber os pedidos directamente, ver README.md (Formspree). */
+  /* Formulário de pedido --------------------------------------------------
+     Sem servidor: o pedido abre já escrito no WhatsApp ou no email do
+     visitante. Para receber os pedidos directamente, ver README.md. */
   var form = document.getElementById("form-contacto");
   if (form && !form.getAttribute("action")) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
-      var d = new FormData(form);
-      var assunto = "Pedido de orçamento: " + (d.get("area") || "Geral");
-      var corpo =
-        "Nome: " + d.get("nome") + "\n" +
-        "Empresa / instituição: " + (d.get("empresa") || "-") + "\n" +
-        "Telefone: " + d.get("telefone") + "\n" +
-        "Email: " + d.get("email") + "\n" +
-        "Área: " + (d.get("area") || "-") + "\n\n" +
-        d.get("mensagem");
-      window.location.href = "mailto:geral@imperio.ao?subject=" +
-        encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
       var estado = form.querySelector(".estado");
-      if (estado) estado.textContent = "A abrir o seu programa de email com o pedido preenchido.";
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        var invalido = form.querySelector(":invalid");
+        if (invalido) invalido.focus();
+        return;
+      }
+      var via = (e.submitter && e.submitter.getAttribute("data-envio")) || "whatsapp";
+      var d = new FormData(form);
+      var dados = [
+        "Nome: " + (d.get("nome") || ""),
+        d.get("empresa") ? "Empresa / instituição: " + d.get("empresa") : "",
+        "Telefone: " + (d.get("telefone") || ""),
+        d.get("email") ? "Email: " + d.get("email") : "",
+        d.get("area") ? "Tipo de trabalho: " + d.get("area") : ""
+      ].filter(Boolean);
+      var texto = "Pedido de orçamento\n\n" + dados.join("\n") + "\n\n" + (d.get("mensagem") || "");
+      if (via === "email") {
+        window.location.href = "mailto:geral@imperio.ao?subject=" +
+          encodeURIComponent("Pedido de orçamento" + (d.get("area") ? ": " + d.get("area") : "")) +
+          "&body=" + encodeURIComponent(texto);
+        if (estado) estado.textContent = "O pedido abriu no seu email. Confirme e carregue em enviar.";
+      } else {
+        window.open("https://wa.me/244923568674?text=" + encodeURIComponent(texto), "_blank", "noopener");
+        if (estado) estado.textContent = "O pedido abriu no WhatsApp. Confirme e carregue em enviar.";
+      }
     });
   }
 })();
