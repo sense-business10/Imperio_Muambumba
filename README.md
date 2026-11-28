@@ -347,4 +347,3 @@ Para alterações grandes, trabalhe num ramo próprio (`git checkout -b nova-pag
 Todos os direitos reservados. O conteúdo, as fotografias e a marca pertencem à IMPERIO MUAMBUMBA.
 
 </div>
-# Imperio_Muambumba

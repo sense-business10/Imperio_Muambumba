@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/tribunal-chitato.jpg">
   <link rel="icon" href="assets/img/logo-coroa.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;125,700&amp;family=Big+Shoulders+Display:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
@@ -19,30 +20,55 @@
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo">
-  <div class="topo-faixa">
-    <div class="container">
-      <span><a href="tel:+244923568674">+244 923 568 674</a><a class="ocultar-movel" href="mailto:geral@imperio.ao">geral@imperio.ao</a></span>
-      <span class="ocultar-movel">Dundo, Lunda-Norte, Angola</span>
-    </div>
-  </div>
-  <div class="container">
-    <nav class="nav" aria-label="Principal">
-      <a class="marca" href="index.html" aria-label="Império Muambumba, página inicial">
+  <div class="container nav">
+    <a class="marca" href="index.html" aria-label="Império Muambumba, página inicial">
         <img src="assets/img/logo-coroa.svg" alt="" width="48" height="41">
         <span class="marca-nome"><b>IMPÉRIO</b><span>MUAMBUMBA</span></span>
       </a>
-      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
+    <nav class="nav-principal" aria-label="Principal">
       <ul class="menu" id="menu-principal">
         <li><a href="index.html">Início</a></li>
         <li><a href="empresa.html">Empresa</a></li>
         <li><a href="servicos.html">Serviços</a></li>
         <li><a href="obras.html" aria-current="page">Obras</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a class="btn btn-primario" href="contacto.html#pedido">Pedir orçamento</a></li>
+        <li class="contactos">
+          <a class="so-movel" href="contacto.html">Contacto</a>
+          <button class="menu-contactos" type="button" aria-expanded="false" aria-controls="contactos-painel">Contacto<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="contactos-painel" id="contactos-painel">
+                    <ul class="cp-lista">
+            <li><a href="tel:+244923568674"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><strong>+244 923 568 674</strong></span></a></li>
+            <li><a href="tel:+244949484809"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><strong>+244 949 484 809</strong></span></a></li>
+            <li><a href="tel:+244923705989"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><strong>+244 923 705 989</strong></span></a></li>
+            <li><a class="cp-wa" href="https://wa.me/244923568674?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span><strong>WhatsApp</strong></span></a></li>
+            <li><a href="mailto:geral@imperio.ao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><strong>geral@imperio.ao</strong></span></a></li>
+          </ul>
+          <p class="cp-morada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dundo, Lunda-Norte, Angola</p>
+          <a class="cp-pagina" href="contacto.html">Página de contacto</a>
+        </div>
+        </li>
+        <li class="menu-extra"><a href="tel:+244923568674">+244 923 568 674</a></li>
+        <li class="menu-extra"><a href="mailto:geral@imperio.ao">geral@imperio.ao</a></li>
+        <li class="menu-extra menu-conta" hidden><a href="area-cliente.html">Área de cliente</a></li>
+        <li class="menu-extra"><a class="btn btn-primario" href="contacto.html#pedido">Pedir orçamento</a></li>
       </ul>
     </nav>
+    <div class="topo-acoes">
+      <div class="conta" hidden>
+        <a class="conta-entrar" href="area-cliente.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Entrar</span></a>
+        <button class="conta-botao" type="button" aria-expanded="false" aria-controls="conta-painel" hidden>
+          <img class="conta-foto" src="" alt="" width="32" height="32" referrerpolicy="no-referrer"><span class="conta-nome"></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="conta-painel" id="conta-painel">
+          <p class="conta-ident"><strong class="conta-nome-completo"></strong><span class="conta-email"></span></p>
+          <a href="area-cliente.html">Área de cliente</a>
+          <button type="button" class="conta-sair">Terminar sessão</button>
+        </div>
+      </div>
+      <a class="btn btn-primario topo-cta" href="contacto.html#pedido">Pedir orçamento</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -57,46 +83,53 @@
 <section class="secao">
   <div class="container">
     <div class="filtros" role="group" aria-label="Filtrar obras">
-      <button class="filtro" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-      <button class="filtro" type="button" data-filtro="letreiros" aria-pressed="false">Letreiros e letras 3D</button>
-      <button class="filtro" type="button" data-filtro="fachadas" aria-pressed="false">Fachadas</button>
-      <button class="filtro" type="button" data-filtro="placas" aria-pressed="false">Placas inaugurais</button>
+      <button class="filtro" type="button" data-filtro="todas" aria-pressed="true">Todas <span>11</span></button>
+      <button class="filtro" type="button" data-filtro="letreiros" aria-pressed="false">Letreiros e letras 3D <span>4</span></button>
+      <button class="filtro" type="button" data-filtro="fachadas" aria-pressed="false">Fachadas <span>3</span></button>
+      <button class="filtro" type="button" data-filtro="placas" aria-pressed="false">Placas inaugurais <span>4</span></button>
     </div>
-    <div class="obras-grelha">
-      <figure class="obra largo" data-categoria="letreiros">
-        <button type="button" data-ampliar="Letreiro em letras 3D, Hospital Sanatório Provincial da Lunda Norte"><img class="corte" src="assets/img/hospital-sanatorio.jpg" alt="Letreiro em letras 3D verdes na fachada do Hospital Sanatório Provincial da Lunda Norte" loading="lazy"></button>
-        <figcaption><strong>Hospital Sanatório Provincial da Lunda Norte</strong>Letreiro em letras 3D</figcaption>
-      </figure><figure class="obra" data-categoria="letreiros">
-        <button type="button" data-ampliar="Letras 3D douradas, Marco do Lóvua"><img class="corte" src="assets/img/lovua.jpg" alt="Técnico a montar letras 3D douradas do marco do Lóvua, à noite" loading="lazy"></button>
-        <figcaption><strong>Marco do Lóvua</strong>Letras 3D douradas</figcaption>
-      </figure><figure class="obra" data-categoria="placas">
-        <button type="button" data-ampliar="Placa inaugural, Centro de Formação Endiama"><img class="corte" src="assets/img/placa-endiama.jpg" alt="Placa inaugural dourada do Centro de Formação Endiama" loading="lazy"></button>
-        <figcaption><strong>Centro de Formação Endiama</strong>Placa inaugural</figcaption>
-      </figure><figure class="obra largo" data-categoria="fachadas">
-        <button type="button" data-ampliar="Letreiro em caixa e perfil de alumínio, Centro de Formação Endiama"><img class="corte" src="assets/img/endiama-fachada.jpg" alt="Fachada do Centro de Formação Endiama com letreiro em caixa de alumínio" loading="lazy"></button>
-        <figcaption><strong>Centro de Formação Endiama</strong>Letreiro em caixa e perfil de alumínio</figcaption>
-      </figure><figure class="obra" data-categoria="letreiros">
-        <button type="button" data-ampliar="Letras 3D luminosas, Tribunal de Comarca do Chitato"><img class="corte" src="assets/img/tribunal-chitato.jpg" alt="Equipa em andaime a montar letras na fachada do Tribunal de Comarca do Chitato" loading="lazy"></button>
-        <figcaption><strong>Tribunal de Comarca do Chitato</strong>Letras 3D luminosas</figcaption>
-      </figure><figure class="obra" data-categoria="placas">
-        <button type="button" data-ampliar="Placa inaugural, Fábrica de Oxigénio"><img class="corte" src="assets/img/placa-oxigenio.jpg" alt="Placa inaugural da Fábrica de Oxigénio" loading="lazy"></button>
-        <figcaption><strong>Fábrica de Oxigénio</strong>Placa inaugural</figcaption>
-      </figure><figure class="obra" data-categoria="placas">
-        <button type="button" data-ampliar="Placa inaugural em acrílico dourado, Ministério dos Recursos Minerais, Petróleo e Gás"><img class="corte" src="assets/img/placa-ministerio.jpg" alt="Placa inaugural dourada de uma inauguração presidida pelo Ministro dos Recursos Minerais, Petróleo e Gás" loading="lazy"></button>
-        <figcaption><strong>Ministério dos Recursos Minerais, Petróleo e Gás</strong>Placa inaugural em acrílico dourado</figcaption>
-      </figure><figure class="obra" data-categoria="placas">
-        <button type="button" data-ampliar="Placa inaugural, Instituto Politécnico do Lucapa"><img class="corte" src="assets/img/placa-lucapa.jpg" alt="Placa inaugural amarela do Instituto Politécnico do Lucapa" loading="lazy"></button>
-        <figcaption><strong>Instituto Politécnico do Lucapa</strong>Placa inaugural</figcaption>
-      </figure><figure class="obra largo" data-categoria="fachadas">
-        <button type="button" data-ampliar="Substituição de lona e revisão de estrutura, Manutenção de letreiros"><img class="corte" src="assets/img/manutencao-letreiro.jpg" alt="Dois técnicos em andaime a fazer a manutenção de um letreiro" loading="lazy"></button>
-        <figcaption><strong>Manutenção de letreiros</strong>Substituição de lona e revisão de estrutura</figcaption>
-      </figure><figure class="obra largo" data-categoria="fachadas">
-        <button type="button" data-ampliar="Letreiro em perfil de alumínio, ZAP, Dundo"><img class="corte" src="assets/img/zap-dundo.jpg" alt="Fachada da loja ZAP no Dundo com letreiro em perfil de alumínio" loading="lazy"></button>
-        <figcaption><strong>ZAP, Dundo</strong>Letreiro em perfil de alumínio</figcaption>
-      </figure><figure class="obra largo" data-categoria="letreiros">
-        <button type="button" data-ampliar="Letreiro de fachada, Endiama Mining"><img class="corte" src="assets/img/endiama-mining.jpg" alt="Técnicos a instalar letreiro Endiama Mining no telhado de um edifício" loading="lazy"></button>
-        <figcaption><strong>Endiama Mining</strong>Letreiro de fachada</figcaption>
+    <div class="obras-grupo">
+      <div class="obras-grelha obras-h">
+        <figure class="obra" data-categoria="letreiros" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letreiro em letras 3D, Hospital Sanatório Provincial da Lunda Norte" aria-label="Ampliar: Hospital Sanatório Provincial da Lunda Norte"><img src="assets/img/hospital-sanatorio.jpg" alt="Letreiro em letras 3D verdes na fachada do Hospital Sanatório Provincial da Lunda Norte" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Letreiros e letras 3D</span><strong>Hospital Sanatório Provincial da Lunda Norte</strong><span>Letreiro em letras 3D</span></figcaption>
+      </figure><figure class="obra" data-categoria="placas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Placa inaugural, Centro de Formação Endiama" aria-label="Ampliar: Centro de Formação Endiama"><img src="assets/img/placa-endiama.jpg" alt="Placa inaugural dourada do Centro de Formação Endiama" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Placas inaugurais</span><strong>Centro de Formação Endiama</strong><span>Placa inaugural</span></figcaption>
+      </figure><figure class="obra" data-categoria="fachadas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letreiro em caixa e perfil de alumínio, Centro de Formação Endiama" aria-label="Ampliar: Centro de Formação Endiama"><img src="assets/img/endiama-fachada.jpg" alt="Fachada do Centro de Formação Endiama com letreiro em caixa de alumínio" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Fachadas</span><strong>Centro de Formação Endiama</strong><span>Letreiro em caixa e perfil de alumínio</span></figcaption>
+      </figure><figure class="obra" data-categoria="letreiros" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letras 3D luminosas, Tribunal de Comarca do Chitato" aria-label="Ampliar: Tribunal de Comarca do Chitato"><img src="assets/img/tribunal-chitato.jpg" alt="Equipa em andaime a montar letras na fachada do Tribunal de Comarca do Chitato" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Letreiros e letras 3D</span><strong>Tribunal de Comarca do Chitato</strong><span>Letras 3D luminosas</span></figcaption>
+      </figure><figure class="obra" data-categoria="placas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Placa inaugural em acrílico dourado, Ministério dos Recursos Minerais, Petróleo e Gás" aria-label="Ampliar: Ministério dos Recursos Minerais, Petróleo e Gás"><img src="assets/img/placa-ministerio.jpg" alt="Placa inaugural dourada de uma inauguração presidida pelo Ministro dos Recursos Minerais, Petróleo e Gás" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Placas inaugurais</span><strong>Ministério dos Recursos Minerais, Petróleo e Gás</strong><span>Placa inaugural em acrílico dourado</span></figcaption>
+      </figure><figure class="obra" data-categoria="fachadas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Substituição de lona e revisão de estrutura, Manutenção de letreiros" aria-label="Ampliar: Manutenção de letreiros"><img src="assets/img/manutencao-letreiro.jpg" alt="Dois técnicos em andaime a fazer a manutenção de um letreiro" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Fachadas</span><strong>Manutenção de letreiros</strong><span>Substituição de lona e revisão de estrutura</span></figcaption>
+      </figure><figure class="obra" data-categoria="fachadas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letreiro em perfil de alumínio, ZAP, Dundo" aria-label="Ampliar: ZAP, Dundo"><img src="assets/img/zap-dundo.jpg" alt="Fachada da loja ZAP no Dundo com letreiro em perfil de alumínio" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Fachadas</span><strong>ZAP, Dundo</strong><span>Letreiro em perfil de alumínio</span></figcaption>
+      </figure><figure class="obra" data-categoria="letreiros" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letreiro de fachada, Endiama Mining" aria-label="Ampliar: Endiama Mining"><img src="assets/img/endiama-mining.jpg" alt="Técnicos a instalar letreiro Endiama Mining no telhado de um edifício" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Letreiros e letras 3D</span><strong>Endiama Mining</strong><span>Letreiro de fachada</span></figcaption>
       </figure>
+      </div>
+    </div>
+    <div class="obras-grupo">
+      <div class="obras-grelha obras-v">
+        <figure class="obra" data-categoria="letreiros" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Letras 3D douradas, Marco do Lóvua" aria-label="Ampliar: Marco do Lóvua"><img src="assets/img/lovua.jpg" alt="Técnico a montar letras 3D douradas do marco do Lóvua, à noite" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Letreiros e letras 3D</span><strong>Marco do Lóvua</strong><span>Letras 3D douradas</span></figcaption>
+      </figure><figure class="obra" data-categoria="placas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Placa inaugural, Fábrica de Oxigénio" aria-label="Ampliar: Fábrica de Oxigénio"><img src="assets/img/placa-oxigenio.jpg" alt="Placa inaugural da Fábrica de Oxigénio" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Placas inaugurais</span><strong>Fábrica de Oxigénio</strong><span>Placa inaugural</span></figcaption>
+      </figure><figure class="obra" data-categoria="placas" data-revelar>
+        <button type="button" class="obra-moldura" data-ampliar="Placa inaugural, Instituto Politécnico do Lucapa" aria-label="Ampliar: Instituto Politécnico do Lucapa"><img src="assets/img/placa-lucapa.jpg" alt="Placa inaugural amarela do Instituto Politécnico do Lucapa" loading="lazy"></button>
+        <figcaption><span class="obra-cat">Placas inaugurais</span><strong>Instituto Politécnico do Lucapa</strong><span>Placa inaugural</span></figcaption>
+      </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -127,18 +160,14 @@
         <img src="assets/img/logo-coroa.svg" alt="" width="48" height="41">
         <span class="marca-nome"><b>IMPÉRIO</b><span>MUAMBUMBA</span></span>
       </a>
-        <p class="rodape-slogan">Um contacto, uma solução.</p>
-        <p style="margin-top:14px;max-width:34ch">Empresa angolana de serviços integrados: concepção, fornecimento e execução de projectos.</p>
+        <p style="max-width:34ch">Empresa angolana de serviços integrados, com sede no Dundo, Lunda-Norte.</p>
       </div>
       <div>
-        <h2>Serviços</h2>
-        <ul><li><a href="servicos.html#urbanismo">Urbanismo</a></li><li><a href="servicos.html#fachadas">Fachadas e Revestimentos</a></li><li><a href="servicos.html#branding">Branding e Indústria Gráfica</a></li><li><a href="servicos.html#eventos">Eventos e Produção</a></li><li><a href="servicos.html#academia">Imperio Academia</a></li><li><a href="servicos.html#servicos">Serviços e Gestão de Projectos</a></li></ul>
-      </div>
-      <div>
-        <h2>Empresa</h2>
+        <h2>Páginas</h2>
         <ul>
-          <li><a href="empresa.html">Quem somos</a></li>
-          <li><a href="empresa.html#historial">Historial</a></li>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="empresa.html">Empresa</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
           <li><a href="obras.html">Obras</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
@@ -162,5 +191,6 @@
 </footer>
 <a class="whatsapp" href="https://wa.me/244923568674?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>WhatsApp</span></a>
 <script src="assets/js/main.js" defer></script>
+<script type="module" src="assets/js/auth.js"></script>
 </body>
 </html>

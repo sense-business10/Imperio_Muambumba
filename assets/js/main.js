@@ -8,6 +8,37 @@
   medirTopo();
   window.addEventListener("resize", medirTopo);
 
+  /* Cabeçalho ganha fundo ao fazer scroll ------------------------------- */
+  if (topo) {
+    var marcarTopo = function () { topo.classList.toggle("solido", window.scrollY > 24); };
+    marcarTopo();
+    window.addEventListener("scroll", marcarTopo, { passive: true });
+  }
+
+
+  /* Contactos no cabeçalho ---------------------------------------------- */
+  var contactos = document.querySelector(".contactos");
+  if (contactos) {
+    var cBotao = contactos.querySelector(".menu-contactos");
+    var abrirContactos = function (abrir) {
+      contactos.classList.toggle("aberto", abrir);
+      cBotao.setAttribute("aria-expanded", abrir ? "true" : "false");
+    };
+    cBotao.addEventListener("click", function (e) {
+      e.stopPropagation();
+      abrirContactos(!contactos.classList.contains("aberto"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!contactos.contains(e.target)) abrirContactos(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && contactos.classList.contains("aberto")) { abrirContactos(false); cBotao.focus(); }
+    });
+    contactos.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !contactos.contains(e.relatedTarget)) abrirContactos(false);
+    });
+  }
+
   /* Menu em telemóvel ---------------------------------------------------- */
   var botao = document.querySelector(".menu-botao");
   var menu = document.getElementById("menu-principal");
@@ -38,36 +69,79 @@
   });
 
 
-  /* Obras em destaque no hero (roda a cada 6 s, pausa ao passar o rato) -- */
-  var destaque = document.querySelector(".destaque");
-  if (destaque) {
-    var itens = destaque.querySelectorAll(".destaque-item");
-    var pontos = destaque.querySelectorAll(".destaque-ponto");
-    var pausa = destaque.querySelector(".destaque-pausa");
-    var atual = 0, temporizador = null, parado = false;
-    var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function mostrar(i) {
-      itens[atual].classList.remove("ativo");
-      pontos[atual].removeAttribute("aria-current");
-      atual = (i + itens.length) % itens.length;
-      itens[atual].classList.add("ativo");
-      pontos[atual].setAttribute("aria-current", "true");
+  /* Hero: fotografias das obras mudam sozinhas ------------------------- */
+  var hero = document.querySelector(".hero-foto-full");
+  if (hero) {
+    var heroSlides = hero.querySelectorAll(".slide");
+    var heroAtual = 0, heroTimer = null, HERO_TEMPO = 6500;
+    var heroSemMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function heroMostrar(i) {
+      heroSlides[heroAtual].classList.remove("ativo");
+      heroAtual = (i + heroSlides.length) % heroSlides.length;
+      heroSlides[heroAtual].classList.add("ativo");
     }
-    function iniciar() { if (!parado && !semMovimento && !temporizador) temporizador = setInterval(function () { mostrar(atual + 1); }, 6000); }
-    function parar() { clearInterval(temporizador); temporizador = null; }
-    pontos.forEach(function (p, i) { p.addEventListener("click", function () { mostrar(i); }); });
-    pausa.addEventListener("click", function () {
-      parado = !parado;
-      pausa.setAttribute("aria-pressed", parado ? "true" : "false");
-      pausa.setAttribute("aria-label", parado ? "Retomar" : "Pausar");
-      parado ? parar() : iniciar();
+    function heroIniciar() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(function () { heroMostrar(heroAtual + 1); }, HERO_TEMPO);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) clearInterval(heroTimer); else if (!heroSemMov) heroIniciar();
     });
-    destaque.addEventListener("mouseenter", parar);
-    destaque.addEventListener("mouseleave", iniciar);
-    destaque.addEventListener("focusin", parar);
-    destaque.addEventListener("focusout", iniciar);
-    if (semMovimento) { parado = true; pausa.hidden = true; }
-    iniciar();
+    window.addEventListener("load", function () {
+      heroSlides.forEach(function (s) { s.querySelector("img").loading = "eager"; });
+    });
+    if (!heroSemMov && heroSlides.length > 1) heroIniciar();
+  }
+
+  /* Animações ao fazer scroll ------------------------------------------- */
+  var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revelar = document.querySelectorAll("[data-revelar]");
+  var mvvItens = document.querySelectorAll(".mvv-item");
+
+  if (reduzir || !("IntersectionObserver" in window)) {
+    revelar.forEach(function (el) { el.classList.add("visivel"); });
+    mvvItens.forEach(function (el) { el.classList.add("visivel"); });
+  } else {
+    // Elementos genéricos: aparecem um de cada vez ao entrar no ecrã
+    var obs = new IntersectionObserver(function (entradas) {
+      var visiveis = entradas.filter(function (e) { return e.isIntersecting; });
+      visiveis.forEach(function (e, i) {
+        e.target.style.setProperty("--atraso", (i * 140) + "ms");
+        e.target.classList.add("visivel");
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+    revelar.forEach(function (el) { obs.observe(el); });
+
+    // Missão, visão e valores
+    var seq = document.querySelector(".mvv[data-sequencia]");
+    var modoFixo = window.matchMedia("(min-width: 861px)");
+    if (seq) {
+      var obsMvv = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting && !modoFixo.matches) { e.target.classList.add("visivel"); obsMvv.unobserve(e.target); }
+        });
+      }, { threshold: 0.35 });
+      mvvItens.forEach(function (el) { obsMvv.observe(el); });
+
+      // No computador: cada coluna aparece num terço do percurso de scroll
+      var pedido = false;
+      function actualizarSequencia() {
+        pedido = false;
+        if (!modoFixo.matches) return;
+        var r = seq.getBoundingClientRect();
+        var percurso = seq.offsetHeight - (window.innerHeight - (topo ? topo.offsetHeight : 0));
+        var p = Math.min(1, Math.max(0, -(r.top - (topo ? topo.offsetHeight : 0)) / percurso));
+        mvvItens.forEach(function (el, i) {
+          el.classList.toggle("visivel", p > 0.06 + i * 0.22);
+        });
+      }
+      window.addEventListener("scroll", function () {
+        if (!pedido) { pedido = true; requestAnimationFrame(actualizarSequencia); }
+      }, { passive: true });
+      window.addEventListener("resize", actualizarSequencia);
+      actualizarSequencia();
+    }
   }
 
   /* Filtro de obras ------------------------------------------------------ */
@@ -79,6 +153,10 @@
       filtros.forEach(function (x) { x.setAttribute("aria-pressed", x === f ? "true" : "false"); });
       obras.forEach(function (o) {
         o.hidden = !(cat === "todas" || o.getAttribute("data-categoria") === cat);
+      });
+      // esconde um grupo (horizontais / verticais) se ficar sem obras
+      document.querySelectorAll(".obras-grupo").forEach(function (g) {
+        g.hidden = !g.querySelector(".obra:not([hidden])");
       });
     });
   });
