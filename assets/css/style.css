@@ -1043,6 +1043,41 @@ html.bloqueado, html.bloqueado body { overflow: hidden; }
   .whatsapp svg { width: 28px; height: 28px; }
 }
 
+/* Telemóvel: cartões dois a dois ----------------------------------------- */
+@media (max-width: 600px) {
+  .srv-cartoes, .clientes-grelha, .seccoes-cartoes, .grelha-reclames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  /* O que fazemos */
+  .srv-cartao { padding: 16px 14px 18px; gap: 8px; }
+  .srv-cartao:hover, .srv-cartao:focus-visible { transform: none; }
+  .srv-icone { width: 40px; height: 40px; margin-bottom: 2px; }
+  .srv-icone svg { width: 22px; height: 22px; }
+  .srv-cartao h3 { font-size: 17px; line-height: 1.12; overflow-wrap: anywhere; }
+  .srv-cartao > p { font-size: 13.5px; line-height: 1.45; }
+  .srv-cartao ul { display: none; }
+  .srv-mais { font-size: 13.5px; padding-top: 6px; }
+
+  /* O nosso trabalho */
+  .seccao-cartao { aspect-ratio: 3 / 4; --corte: 14px; }
+  .seccao-cartao-texto { padding: 14px; gap: 4px; }
+  .seccao-cartao strong { font-size: 19px; }
+  .seccao-cartao-texto > span:not(.seccao-cartao-link) { display: none; }
+  .seccao-cartao-link { font-size: 13px; margin-top: 4px; }
+
+  /* Onde já trabalhámos */
+  .cliente { padding: 16px 12px 18px; gap: 6px; }
+  .cliente-logo { height: 60px; padding-bottom: 12px; margin-bottom: 6px; }
+  .cliente-logo img { max-height: 60px; max-width: 100%; }
+  .cliente-inicial { width: 56px; height: 56px; font-size: 20px; }
+  .cliente h3 { font-size: 14px; }
+  .cliente p { font-size: 12.5px; line-height: 1.45; }
+
+  /* Obras: reclames */
+  .grelha-reclames .obra figcaption { padding-top: 10px; }
+  .grelha-reclames .obra figcaption strong { font-size: 14px; }
+  .grelha-reclames .obra figcaption span { font-size: 12.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .letreiro { animation: none; color: var(--laranja); }
