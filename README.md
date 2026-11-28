@@ -23,12 +23,13 @@ Site oficial da IMPERIO MUAMBUMBA, empresa angolana de serviços integrados com 
 4. [Como funciona](#como-funciona)
 5. [Identidade visual](#identidade-visual)
 6. [Acessibilidade, desempenho e SEO](#acessibilidade-desempenho-e-seo)
-7. [Desenvolvimento local](#desenvolvimento-local)
-8. [Publicação (GitHub Pages)](#publicação-github-pages)
-9. [Domínio próprio](#domínio-próprio)
-10. [Editar conteúdos](#editar-conteúdos)
-11. [Fluxo de trabalho com Git](#fluxo-de-trabalho-com-git)
-12. [Estado do projecto](#estado-do-projecto)
+7. [Login com Google](#login-com-google)
+8. [Desenvolvimento local](#desenvolvimento-local)
+9. [Publicação (GitHub Pages)](#publicação-github-pages)
+10. [Domínio próprio](#domínio-próprio)
+11. [Editar conteúdos](#editar-conteúdos)
+12. [Fluxo de trabalho com Git](#fluxo-de-trabalho-com-git)
+13. [Estado do projecto](#estado-do-projecto)
 
 ---
 
@@ -65,9 +66,12 @@ Imperio_Muambumba/
 │                           #eventos, #academia, #servicos)
 ├── obras.html              Galeria de obras com filtro e ampliação
 ├── contacto.html           Formulário de orçamento, contactos e mapa
+├── area-cliente.html       Área de cliente com login Google (não indexada)
 ├── assets/
 │   ├── css/style.css       Folha de estilos única (tokens no topo, em :root)
-│   ├── js/main.js          Todas as interacções do site
+│   ├── js/main.js          Interacções do site
+│   ├── js/auth.js          Login com conta Google (Firebase Authentication)
+│   ├── js/firebase-config.js  Chaves do projecto Firebase (preencher)
 │   └── img/                Fotografias das obras, colagem do portfólio e logótipo (SVG)
 ├── .nojekyll               Indica ao GitHub Pages para servir os ficheiros tal como estão
 ├── .gitignore
@@ -181,6 +185,51 @@ Em ecrãs de portátil baixos (≤ 820 px de altura), o hero mostra só o primei
 - Etiquetas Open Graph para partilha em WhatsApp, Facebook e LinkedIn.
 - `lang="pt-AO"` em todas as páginas.
 
+## Login com Google
+
+Os visitantes podem entrar com a conta Google para pedir orçamentos com o nome e o email já preenchidos. O login usa o **Firebase Authentication** (gratuito, da Google), que funciona num site estático como o GitHub Pages.
+
+**Como funciona**
+
+| Onde | O que acontece |
+|---|---|
+| Cabeçalho | Botão **Entrar**; depois do login mostra a fotografia e o primeiro nome, com menu *Área de cliente* / *Terminar sessão* |
+| `area-cliente.html` | Botão oficial **Continuar com Google**; depois do login mostra o perfil e um pedido de orçamento já preenchido |
+| `contacto.html` | Nome e email preenchidos automaticamente para quem tem sessão iniciada |
+| Telemóvel | Link *Área de cliente* dentro do menu |
+
+O login abre uma janela da Google; se o browser a bloquear (comum em telemóveis), passa automaticamente para redireccionamento. A sessão fica guardada no dispositivo até a pessoa a terminar.
+
+**Activar (uma única vez)**
+
+1. Abra [console.firebase.google.com](https://console.firebase.google.com) e crie um projecto (ex.: `imperio-muambumba`). O Google Analytics pode ficar desligado.
+2. **Build → Authentication → Get started → Sign-in method → Google → Enable**. Escolha o email de suporte e guarde.
+3. **Authentication → Settings → Authorized domains → Add domain** e acrescente:
+   - `sense-business10.github.io`
+   - `www.imperiolnorte.co.ao` (quando o domínio estiver activo)
+   - `localhost` já vem incluído, para testes no Live Server.
+4. **Project settings (engrenagem) → Your apps → Web (`</>`)**, registe a app e copie o objecto `firebaseConfig`.
+5. Cole os valores em `assets/js/firebase-config.js`:
+   ```js
+   export const firebaseConfig = {
+     apiKey: "AIza...",
+     authDomain: "imperio-muambumba.firebaseapp.com",
+     projectId: "imperio-muambumba",
+     appId: "1:123456789:web:abc123"
+   };
+   ```
+6. `git add . && git commit -m "Login: configuração Firebase" && git push`
+
+Enquanto o `apiKey` estiver vazio, o site funciona normalmente: o botão **Entrar** não aparece e a Área de cliente mostra uma mensagem de "disponível em breve".
+
+**Segurança**
+
+- Os valores do `firebaseConfig` **não são secretos**: identificam o projecto e é normal estarem no código público. A protecção vem da lista de domínios autorizados (passo 3).
+- O site recebe apenas o nome, o email e a fotografia de perfil. Nenhuma palavra-passe passa pelo site.
+- A lista de pessoas que entraram está em **Authentication → Users**, na consola do Firebase.
+
+> O login precisa de um servidor (Live Server, `npx serve` ou GitHub Pages). Abrir o `index.html` com duplo clique não carrega o login, mas o resto do site funciona.
+
 ## Desenvolvimento local
 
 Abra a pasta no Cursor (ou VS Code) e use uma destas opções:
@@ -245,10 +294,12 @@ Para servir o site em `www.imperiolnorte.co.ao`:
 
 **Adicionar uma obra**
 
+A página Obras tem duas grelhas uniformes: **fotografias horizontais** (2 colunas, proporção 3:2) e, por baixo, **fotografias verticais ou quadradas** (3 colunas, proporção 4:5). Assim todas as imagens de cada grelha têm o mesmo tamanho.
+
 1. Coloque a fotografia em `assets/img/` (JPG, até 1400 px de largura).
-2. Em `obras.html`, copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo e a legenda.
-3. Escolha a categoria em `data-categoria`: `letreiros`, `fachadas` ou `placas`.
-4. Use `class="obra largo"` para fotografias horizontais que devem ocupar duas colunas. Para a grelha ficar completa, cada linha deve somar 4 colunas.
+2. Em `obras.html`, copie um bloco `<figure class="obra">` para a grelha certa: `obras-h` (horizontal) ou `obras-v` (vertical).
+3. Altere a imagem, o texto alternativo, a legenda e a categoria em `data-categoria` (`letreiros`, `fachadas` ou `placas`), e o rótulo `obra-cat` correspondente.
+4. Actualize o número entre parênteses no botão do filtro dessa categoria.
 
 ## Fluxo de trabalho com Git
 
@@ -273,6 +324,7 @@ Para alterações grandes, trabalhe num ramo próprio (`git checkout -b nova-pag
 - [x] Galeria de obras com filtro e lightbox
 - [x] Formulário de orçamento e botão de WhatsApp
 - [x] Catálogo *Nossos trabalhos* no rodapé
+- [x] Login com conta Google e Área de cliente (falta preencher `firebase-config.js`)
 
 **A confirmar antes do lançamento oficial**
 - [ ] Email oficial: `geral@imperio.ao` (o portfólio usa `imperiomuambumba123@gmail.com`)
@@ -295,3 +347,4 @@ Para alterações grandes, trabalhe num ramo próprio (`git checkout -b nova-pag
 Todos os direitos reservados. O conteúdo, as fotografias e a marca pertencem à IMPERIO MUAMBUMBA.
 
 </div>
+# Imperio_Muambumba
