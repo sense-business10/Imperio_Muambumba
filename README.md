@@ -64,7 +64,8 @@ Imperio_Muambumba/
 ├── empresa.html            Apresentação, historial, missão/visão/valores, compromisso
 ├── servicos.html           Seis áreas de actuação (âncoras: #urbanismo, #fachadas, #branding,
 │                           #eventos, #academia, #servicos)
-├── obras.html              Galeria de obras com filtro e ampliação
+├── obras.html              Obras: reclames, sinalética e placas de inauguração
+├── eventos.html            Eventos: EXPO DUNDO e stands de exposição
 ├── contacto.html           Formulário de orçamento, contactos e mapa
 ├── area-cliente.html       Área de cliente com login Google (não indexada)
 ├── assets/
@@ -294,10 +295,10 @@ Para servir o site em `www.imperiolnorte.co.ao`:
 
 **Adicionar uma obra**
 
-A página Obras está organizada em quatro secções: **Reclames e letreiros**, **Sinalética**, **Placas de inauguração** e **Stands e eventos**. A página inicial mostra um cartão por secção.
+A página Obras tem três secções: **Reclames e letreiros**, **Sinalética** e **Placas de inauguração**. Os eventos (EXPO DUNDO e stands) têm página própria, `eventos.html`. A página inicial mostra um cartão por secção.
 
 1. Coloque a fotografia em `assets/img/` (JPG, até 1400 px de largura).
-2. Em `obras.html`, dentro da secção certa (`id="reclames"`, `id="sinaletica"`, `id="placas"` ou `id="stands"`), copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo, o título e a descrição.
+2. Em `obras.html`, dentro da secção certa (`id="reclames"`, `id="sinaletica"`, `id="placas"`; para eventos, use `eventos.html`), copie um bloco `<figure class="obra">` e altere a imagem, o texto alternativo, o título e a descrição.
 3. Actualize o número de trabalhos na barra de secções, no topo da página Obras, e no cartão da página inicial.
 
 Na secção Placas, a primeira placa aparece em destaque (maior).

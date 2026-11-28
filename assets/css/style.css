@@ -809,9 +809,28 @@ html.bloqueado, html.bloqueado body { overflow: hidden; }
 .grelha-placas .obra:first-child strong { font-size: 19px; }
 .stands-destaque { background: var(--grafite); color: var(--aluminio-claro); padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .stands-rotulo { font-size: 14px; font-weight: 600; color: var(--laranja-claro); }
-.stands-destaque h3 { font-family: var(--f-display); font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: .85; color: var(--branco); }
+.stands-destaque h3, .ev-expo-nome { font-family: var(--f-display); font-weight: 900; font-size: clamp(48px, 6vw, 84px); line-height: .85; color: var(--branco); }
 .stands-destaque p { color: #C9CDD0; max-width: 42ch; }
 .stands-destaque .btn { align-self: flex-start; margin-top: 8px; }
+
+/* Página Eventos */
+.ev-expo .grelha-stands { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ev-expo .grelha-stands .stands-destaque, .ev-expo .grelha-stands .stands-principal { grid-column: span 3; }
+.ev-expo .grelha-stands > .obra { grid-column: span 2; }
+@media (max-width: 960px) {
+  .ev-expo .grelha-stands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-expo .grelha-stands .stands-destaque, .ev-expo .grelha-stands .stands-principal { grid-column: 1 / -1; }
+  .ev-expo .grelha-stands > .obra { grid-column: auto; }
+  .ev-expo .grelha-stands > .obra:last-child { grid-column: 1 / -1; }
+}
+.ev-expo { background: var(--branco); }
+.grelha-ev-stands { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.grelha-ev-stands .obra-moldura { aspect-ratio: 4 / 3; }
+.ev-servicos { background: var(--aluminio-claro); border: 1px solid #DDE0E2; padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.ev-servicos h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); }
+.ev-servicos .stands-lista li { color: var(--grafite-2); }
+.ev-servicos .btn { align-self: flex-start; }
+@media (max-width: 700px) { .grelha-ev-stands { grid-template-columns: minmax(0, 1fr); } }
 
 /* Botões de envio */
 .btn-whatsapp { background: #1F8F4E; color: var(--branco); }
