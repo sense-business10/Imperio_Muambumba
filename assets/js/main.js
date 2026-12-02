@@ -85,29 +85,39 @@
   });
 
 
-  /* Hero: fotografias das obras mudam sozinhas ------------------------- */
+  /* Hero: fotografias mudam sozinhas; setas e pontos para escolher ------ */
   var hero = document.querySelector(".hero-foto-full");
   if (hero) {
     var heroSlides = hero.querySelectorAll(".slide");
+    var heroPontos = hero.querySelectorAll(".hc-ponto");
     var heroAtual = 0, heroTimer = null, HERO_TEMPO = 6500;
     var heroSemMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function heroMostrar(i) {
       heroSlides[heroAtual].classList.remove("ativo");
+      if (heroPontos[heroAtual]) heroPontos[heroAtual].removeAttribute("aria-current");
       heroAtual = (i + heroSlides.length) % heroSlides.length;
       heroSlides[heroAtual].classList.add("ativo");
+      if (heroPontos[heroAtual]) heroPontos[heroAtual].setAttribute("aria-current", "true");
     }
     function heroIniciar() {
       clearInterval(heroTimer);
-      heroTimer = setInterval(function () { heroMostrar(heroAtual + 1); }, HERO_TEMPO);
+      if (!heroSemMov && heroSlides.length > 1) heroTimer = setInterval(function () { heroMostrar(heroAtual + 1); }, HERO_TEMPO);
     }
+    function heroIr(i) { heroMostrar(i); heroIniciar(); }
+    heroPontos.forEach(function (p, i) { p.addEventListener("click", function () { heroIr(i); }); });
+    var hAnt = hero.querySelector(".hc-ant"), hSeg = hero.querySelector(".hc-seg");
+    if (hAnt) hAnt.addEventListener("click", function () { heroIr(heroAtual - 1); });
+    if (hSeg) hSeg.addEventListener("click", function () { heroIr(heroAtual + 1); });
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) clearInterval(heroTimer); else if (!heroSemMov) heroIniciar();
+      if (document.hidden) clearInterval(heroTimer); else heroIniciar();
     });
     window.addEventListener("load", function () {
       heroSlides.forEach(function (s) { s.querySelector("img").loading = "eager"; });
     });
-    if (!heroSemMov && heroSlides.length > 1) heroIniciar();
+    heroMostrar(0);
+    heroIniciar();
   }
+
 
   /* Animações ao fazer scroll ------------------------------------------- */
   var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

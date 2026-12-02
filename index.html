@@ -65,6 +65,7 @@
           <button type="button" class="conta-sair">Terminar sessão</button>
         </div>
       </div>
+      <a class="expo-jovem-btn" href="expo-jovem.html" aria-label="EXPO JOVEM: visitar o site do evento"><img src="assets/img/logos/expo-jovem.png" alt="" width="636" height="225"></a>
       <a class="btn btn-primario topo-cta" href="contacto.html#pedido">Pedir orçamento</a>
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="i-abrir" d="M3 7h18M3 12h18M3 17h18"/><path class="i-fechar" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -75,7 +76,7 @@
 
 <main id="conteudo">
 
-<section class="hero-foto-full" aria-labelledby="hero-titulo" aria-roledescription="apresentação de obras">
+<section class="hero-foto-full hero-v2" aria-labelledby="hero-titulo" aria-roledescription="apresentação de obras">
   <div class="slides">
       <figure class="slide ativo"><img src="assets/img/hero-faculdade.jpg" alt="Equipa da Império Muambumba a instalar o reclame da Faculdade de Direito da Universidade Lueji A’Nkonde" style="object-position:center 30%" fetchpriority="high"></figure>
       <figure class="slide"><img src="assets/img/hero-tribunal.jpg" alt="Equipa em andaime a montar letras na fachada do Tribunal de Comarca do Chitato" style="object-position:center 40%" loading="lazy"></figure>
@@ -84,23 +85,41 @@
       <figure class="slide"><img src="assets/img/hero-manutencao.jpg" alt="Técnicos em andaime a fazer a manutenção de um letreiro" style="object-position:center 35%" loading="lazy"></figure>
   </div>
   <div class="hero-veu" aria-hidden="true"></div>
-  <div class="container hero-ff-conteudo">
-    <div class="hero-ff-texto">
-      <p class="hero-sobre">IMPERIO MUAMBUMBA <span>Paixão pela entrega</span></p>
-      <h1 class="hero-titulo" id="hero-titulo">
+  <div class="container hero-v2-grelha">
+    <div class="hero-v2-texto">
+      <p class="hero-v2-sobre">Serviços integrados em Angola</p>
+      <h1 class="hero-v2-titulo" id="hero-titulo">
         <span class="sr-only">Império Muambumba: </span>
-        <span class="linha"><span>Concebemos.</span></span>
-        <span class="linha"><span>Fornecemos.</span></span>
-        <span class="linha"><span>Executamos.</span></span>
+        <span class="linha"><span>Concebemos, fornecemos</span></span>
+        <span class="linha"><span>e executamos</span></span>
+        <span class="linha destaque"><span>com paixão pela entrega</span></span>
       </h1>
-      <p class="hero-slogan">Fachadas, letreiros, sinalética, eventos e formação para os sectores público, privado, empresarial e institucional em Angola.</p>
-      <div class="hero-acoes">
-        <a class="btn btn-primario" href="contacto.html#pedido">Pedir orçamento</a>
-        <a class="btn btn-claro" href="obras.html">Ver obras</a>
+      <p class="hero-v2-sub">Reclames, sinalética, placas de inauguração, eventos e formação para os sectores público, privado, empresarial e institucional.</p>
+      <div class="hero-v2-acoes">
+        <a class="btn-pill btn-pill-laranja" href="contacto.html#pedido">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-pill btn-pill-vidro" href="obras.html">Ver obras</a>
       </div>
     </div>
+    <dl class="hero-numeros" aria-label="A empresa em números">
+      <div><dt>Áreas de actuação</dt><dd>6</dd></div>
+      <div><dt>Instituições e empresas clientes</dt><dd>8</dd></div>
+      <div><dt>Trabalhos no portfólio</dt><dd>21</dd></div>
+      <div><dt>Projecto de referência</dt><dd class="hero-numeros-texto">EXPO DUNDO</dd></div>
+    </dl>
+  </div>
+  <div class="hero-controlos" role="group" aria-label="Fotografias do topo">
+    <button type="button" class="hc-seta hc-ant" aria-label="Fotografia anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="hc-pontos"><button type="button" class="hc-ponto" aria-label="Mostrar fotografia 1"></button><button type="button" class="hc-ponto" aria-label="Mostrar fotografia 2"></button><button type="button" class="hc-ponto" aria-label="Mostrar fotografia 3"></button><button type="button" class="hc-ponto" aria-label="Mostrar fotografia 4"></button><button type="button" class="hc-ponto" aria-label="Mostrar fotografia 5"></button></div>
+    <button type="button" class="hc-seta hc-seg" aria-label="Fotografia seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
+<nav class="atalhos-hero" aria-label="Atalhos">
+  <div class="container">
+    <ul>
+      <li><a href="servicos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span><strong>Serviços</strong>Seis áreas de actuação</span></a></li><li><a href="obras.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span><strong>Obras</strong>Reclames, sinalética e placas</span></a></li><li><a href="eventos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><strong>Eventos</strong>EXPO DUNDO e stands</span></a></li><li><a href="servicos.html#academia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span><strong>Imperio Academia</strong>Formação profissional</span></a></li><li><a href="area-cliente.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><strong>Área de cliente</strong>Entrar com Google</span></a></li><li><a href="https://wa.me/244923568674" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg><span><strong>WhatsApp</strong>Resposta mais rápida</span></a></li>
+    </ul>
+  </div>
+</nav>
 
 <section class="mvv" aria-labelledby="mvv-titulo">
   <div class="mvv-palco">

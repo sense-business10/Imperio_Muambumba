@@ -66,6 +66,7 @@ Imperio_Muambumba/
 │                           #eventos, #academia, #servicos)
 ├── obras.html              Obras: reclames, sinalética e placas de inauguração
 ├── eventos.html            Eventos: EXPO DUNDO e stands de exposição
+├── expo-jovem.html         Página "brevemente" da EXPO JOVEM (destino do botão do cabeçalho)
 ├── contacto.html           Formulário de orçamento, contactos e mapa
 ├── area-cliente.html       Área de cliente com login Google (não indexada)
 ├── assets/
@@ -314,6 +315,20 @@ Os logótipos ficam em `assets/img/logos/`. Enquanto um cliente não tem logóti
    | Fábrica de Oxigénio da Lunda Norte | `fabrica-oxigenio.png` |
 
 2. Em `index.html`, na secção "Onde já trabalhámos", troque `<span class="cliente-inicial" …>…</span>` desse cliente por `<img src="assets/img/logos/NOME.png" alt="Logótipo NOME" loading="lazy">`.
+
+**Botão EXPO JOVEM (cabeçalho)**
+
+O botão com o logótipo da EXPO JOVEM aparece no cabeçalho de todas as páginas e abre, por agora, `expo-jovem.html` (página "brevemente"). Quando o site da EXPO JOVEM estiver online, troque em **todas as páginas** `href="expo-jovem.html"` (no `<a class="expo-jovem-btn">`) pelo endereço do novo site, por exemplo:
+
+```html
+<a class="expo-jovem-btn" href="https://expojovem.ao" target="_blank" rel="noopener" …>
+```
+
+No Cursor: *Edit → Replace in Files* (Cmd + Shift + H), procure `href="expo-jovem.html"` e substitua em todos os ficheiros.
+
+**Números do hero**
+
+O painel de números do hero mostra as áreas de actuação, os clientes e os trabalhos do portfólio. Para usar outros números (ano de fundação, províncias, projectos concluídos), edite o bloco `<dl class="hero-numeros">` em `index.html`.
 
 ## Fluxo de trabalho com Git
 
