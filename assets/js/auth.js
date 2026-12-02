@@ -78,6 +78,11 @@ function mostrarUtilizador(user) {
   $$(".perfil-nome").forEach((el) => (el.textContent = nome));
   $$(".perfil-email").forEach((el) => (el.textContent = user ? user.email : ""));
 
+  // avisa o resto do site (painel da área de cliente)
+  const info = user ? { uid: user.uid, displayName: user.displayName, email: user.email, photoURL: user.photoURL } : null;
+  window.__imperioUser = info;
+  document.dispatchEvent(new CustomEvent("imperio:sessao", { detail: info }));
+
   // preenche formulários com os dados da conta
   if (user) {
     const campoNome = $("#nome");
