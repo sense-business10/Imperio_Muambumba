@@ -1515,12 +1515,9 @@ html.bloqueado { overflow: hidden; }
   .painel-sec { padding: 20px 16px; }
   .painel-sec[data-sec="pedidos"] .painel-bloco-cabeca .btn { padding-inline: 16px; }
 }
-/* perfil do lado direito no computador */
-@media (min-width: 961px) {
-  .painel { grid-template-columns: minmax(0, 1fr) 260px; }
-  .painel-lado { order: 2; }
-  .painel-conteudo { order: 1; }
-}
+/* Cabeçalho: perfil (Iniciar sessão / nome) na ponta direita */
+.topo-acoes .conta { order: 3; }
+.topo-acoes .menu-botao { order: 4; }
 /* em telemóvel, "Terminar sessão" aparece no fim do painel */
 .painel-sair-movel { display: none; }
 
