@@ -920,22 +920,6 @@ html.bloqueado { overflow: hidden; }
 .hero-numeros dd { margin: 0; font-weight: 700; font-size: clamp(36px, 3.2vw, 46px); line-height: 1; color: var(--branco); }
 .hero-numeros .hero-numeros-texto { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; padding-top: 10px; }
 
-/* Setas e pontos das fotografias do hero */
-.hero-controlos {
-  position: absolute; left: 50%; bottom: clamp(108px, 13vh, 132px); transform: translateX(-50%); z-index: 3;
-  display: flex; align-items: center; gap: 10px; padding: 6px;
-  background: rgba(16,18,21,.35); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; backdrop-filter: blur(10px);
-}
-.hc-seta { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: var(--branco); cursor: pointer; transition: background-color .2s, border-color .2s; }
-.hc-seta:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.6); }
-.hc-seta svg { width: 18px; height: 18px; }
-.hc-pontos { display: flex; align-items: center; gap: 2px; }
-.hc-ponto { width: 24px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.hc-ponto::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.45); transition: width .3s ease, background-color .3s; }
-.hc-ponto:hover::after { background: rgba(255,255,255,.8); }
-.hc-ponto[aria-current="true"] { width: 36px; }
-.hc-ponto[aria-current="true"]::after { width: 28px; background: var(--laranja); }
-
 /* Atalhos sobrepostos ao fundo do hero */
 .atalhos-hero { position: relative; z-index: 5; margin-top: clamp(-92px, -10vh, -72px); }
 .atalhos-hero ul {
@@ -959,9 +943,7 @@ html.bloqueado { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .hero-v2 { min-height: 0; }
-  .hero-v2-grelha { padding-bottom: 150px; gap: 26px; }
-  .hero-controlos { bottom: 88px; }
-  .hc-seta { width: 34px; height: 34px; }
+  .hero-v2-grelha { gap: 26px; }
   .hero-v2-titulo { font-size: clamp(32px, 9.4vw, 40px); }
   .hero-v2-sub { font-size: 15.5px; margin-bottom: 24px; }
   .hero-v2-acoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -1056,6 +1038,8 @@ html.bloqueado { overflow: hidden; }
     transition-delay: var(--atraso, 0ms);
   }
   html.js [data-revelar].visivel { opacity: 1; transform: none; }
+  /* Rede de segurança: se o JavaScript não arrancar, mostra tudo ao fim de 3 s */
+  html.js:not(.js-pronto) [data-revelar], html.js:not(.js-pronto) .mvv-item { animation: forcar-visivel .4s ease 3s forwards; }
 
   /* Missão, visão e valores: cada coluna surge com um movimento curto */
   html.js .mvv-item {
@@ -1074,6 +1058,8 @@ html.bloqueado { overflow: hidden; }
 
 .mvv-palco { position: relative; }
 .mvv-progresso { display: none; }
+
+@keyframes forcar-visivel { to { opacity: 1; transform: none; } }
 
 /* WhatsApp -------------------------------------------------------------- */
 .whatsapp {
@@ -1321,8 +1307,7 @@ html.bloqueado { overflow: hidden; }
 .cliente-inicial { font-size: 22px; }
 .letreiro { display: none; }
 .hero-v2 { min-height: min(92svh, 860px); }
-.hero-v2-grelha { padding-bottom: clamp(96px, 13vh, 130px); }
-.hero-controlos { bottom: clamp(28px, 5vh, 44px); }
+.hero-v2-grelha { padding-bottom: clamp(64px, 10vh, 104px); }
 .mvv { padding-block: clamp(64px, 8vw, 104px) clamp(72px, 9vw, 120px); }
 .atalhos-hero + .mvv { padding-top: clamp(64px, 8vw, 104px); }
 .seccao-cartao::before { background: linear-gradient(0deg, rgba(16,18,21,.94) 0%, rgba(16,18,21,.7) 45%, rgba(16,18,21,.1) 80%); }
@@ -1338,9 +1323,49 @@ html.bloqueado { overflow: hidden; }
   .seccao-cartao strong { font-size: 17px; }
   .mvv-item h3 { font-size: 19px; }
   .expo-nome { font-size: clamp(40px, 12vw, 56px); }
-  .hero-v2-grelha { padding-bottom: 96px; }
-  .hero-controlos { bottom: 24px; }
+  .hero-v2-grelha { padding-bottom: 64px; }
   .mvv { padding-block: 56px 72px; }
+}
+
+/* Contacto v2: pedido com login Google + contactos resumidos ------------ */
+.pedido-topo-curto { padding-block: clamp(48px, 6vw, 80px) clamp(104px, 11vw, 140px); }
+.pedido-v2 .pedido-grelha { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.pedido-v2 .pedido-cartao { padding: clamp(24px, 3.4vw, 44px); }
+.login-bloco { margin-bottom: 24px; }
+.login-titulo { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 4px; }
+.login-texto { font-size: 15px; color: var(--cinza-texto); margin-bottom: 18px; }
+.login-bloco .btn-google { width: 100%; max-width: 380px; }
+.login-ou { display: flex; align-items: center; gap: 14px; margin: 26px 0 0; font-size: 13.5px; color: var(--cinza-texto); }
+.login-ou::before, .login-ou::after { content: ""; flex: 1; height: 1px; background: #E4E6E7; }
+.sessao { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--aluminio-claro); border-radius: 14px; }
+.sessao .perfil-foto { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.sessao p { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.sessao strong { font-size: 15.5px; }
+.sessao span { font-size: 13.5px; color: var(--cinza-texto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sessao .btn-texto { padding: 8px 4px; font-size: 14px; }
+.pedido-v2 .formulario { gap: 18px 16px; }
+.pedido-v2 .campo textarea { min-height: 120px; }
+.pedido-v2 .chips legend { font-size: 14.5px; }
+.pedido-v2 .pedido-enviar { margin-top: 2px; }
+
+.contactos-cartao { background: var(--grafite); color: var(--aluminio-claro); border-radius: var(--raio); padding: 26px 24px; }
+.contactos-cartao h2 { font-size: 20px; font-weight: 700; color: var(--branco); margin-bottom: 14px; }
+.contactos-cartao ul { list-style: none; display: grid; gap: 4px; }
+.contactos-cartao li a { display: flex; align-items: center; gap: 14px; padding: 12px 10px; margin: 0 -10px; border-radius: 12px; color: var(--branco); text-decoration: none; transition: background-color .15s; }
+.contactos-cartao li a:hover { background: rgba(255,255,255,.06); color: var(--branco); }
+.contactos-cartao svg { width: 20px; height: 20px; flex-shrink: 0; fill: var(--laranja); }
+.contactos-cartao svg[fill="none"] { fill: none; stroke: var(--laranja); }
+.contactos-cartao .cc-wa svg { fill: #3CC774; }
+.contactos-cartao li span { display: flex; flex-direction: column; font-size: 13px; color: #A9AEB2; line-height: 1.35; }
+.contactos-cartao li strong { font-size: 15.5px; font-weight: 600; color: var(--branco); }
+.cc-extra, .cc-morada { font-size: 13.5px; color: #A9AEB2; padding-top: 14px; margin-top: 12px; border-top: 1px solid #3A3E43; }
+.cc-morada { border-top: 0; padding-top: 0; margin-top: 6px; }
+.cc-extra a { color: var(--branco); text-decoration: none; }
+.cc-extra a:hover { color: var(--laranja-claro); }
+@media (max-width: 960px) { .pedido-v2 .pedido-grelha { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .pedido-v2 .pedido-cartao { padding: 22px 18px; }
+  .login-bloco .btn-google { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

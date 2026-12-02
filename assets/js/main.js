@@ -2,6 +2,78 @@
 (function () {
   "use strict";
 
+  /* Ajuda: ouvir mudanças de ecrã também em browsers antigos (Safari < 14) */
+  function aoMudar(mq, fn) {
+    if (!mq) return;
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
+
+  /* Animações ao fazer scroll ----------------------------------------------
+     Os blocos aparecem quando entram no ecrã. Para nunca ficarem escondidos:
+     (1) tudo o que já está ou já passou pelo ecrã é mostrado em qualquer
+     scroll, salto para âncora, voltar atrás ou redimensionar; (2) se algo
+     falhar, o CSS mostra tudo ao fim de 3 s (classe .js-pronto). */
+  try {
+    var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var revelar = Array.prototype.slice.call(document.querySelectorAll("[data-revelar]"));
+    var mvvItens = Array.prototype.slice.call(document.querySelectorAll(".mvv-item"));
+    var mostrarTudo = function () {
+      revelar.concat(mvvItens).forEach(function (el) { el.classList.add("visivel"); });
+    };
+    if (reduzir || !("IntersectionObserver" in window)) {
+      mostrarTudo();
+    } else {
+      var mostrar = function (el, atraso) {
+        if (el.classList.contains("visivel")) return;
+        el.style.setProperty("--atraso", (atraso || 0) + "ms");
+        el.classList.add("visivel");
+      };
+      // já está no ecrã ou acima dele?
+      var mostrarPassados = function () {
+        var limite = window.innerHeight || document.documentElement.clientHeight;
+        var n = 0;
+        revelar.forEach(function (el) {
+          if (!el.classList.contains("visivel") && el.getBoundingClientRect().top < limite) mostrar(el, Math.min(n++, 5) * 120);
+        });
+        mvvItens.forEach(function (el, i) {
+          if (!el.classList.contains("visivel") && el.getBoundingClientRect().top < limite) setTimeout(function () { el.classList.add("visivel"); }, i * 250);
+        });
+      };
+      var obs = new IntersectionObserver(function (entradas) {
+        var n = 0;
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) { mostrar(e.target, Math.min(n++, 5) * 120); obs.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+      revelar.forEach(function (el) { obs.observe(el); });
+      var mvvGrelha = document.querySelector(".mvv-grelha");
+      if (mvvGrelha) {
+        var obsMvv = new IntersectionObserver(function (entradas) {
+          if (!entradas[0].isIntersecting) return;
+          mvvItens.forEach(function (el, i) { setTimeout(function () { el.classList.add("visivel"); }, i * 300); });
+          obsMvv.disconnect();
+        }, { threshold: 0.15 });
+        obsMvv.observe(mvvGrelha);
+      }
+      var pedido = false;
+      var agendar = function () {
+        if (pedido) return; pedido = true;
+        (window.requestAnimationFrame || setTimeout)(function () { pedido = false; mostrarPassados(); });
+      };
+      window.addEventListener("scroll", agendar, { passive: true });
+      window.addEventListener("resize", agendar);
+      window.addEventListener("hashchange", function () { setTimeout(mostrarPassados, 50); });
+      window.addEventListener("load", mostrarPassados);
+      window.addEventListener("pageshow", mostrarPassados);
+      mostrarPassados();
+      setTimeout(mostrarPassados, 600);
+    }
+    document.documentElement.classList.add("js-pronto");
+  } catch (erro) {
+    document.querySelectorAll("[data-revelar], .mvv-item").forEach(function (el) { el.classList.add("visivel"); });
+  }
+
   /* Altura real do cabeçalho, para o hero ocupar exactamente o ecrã ---- */
   var topo = document.querySelector(".topo");
   function medirTopo() { if (topo) document.documentElement.style.setProperty("--topo-altura", topo.offsetHeight + "px"); }
@@ -67,7 +139,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.classList.contains("aberto")) { abrirMenu(false); botao.focus(); }
     });
-    window.matchMedia("(min-width: 961px)").addEventListener("change", function (m) { if (m.matches) abrirMenu(false); });
+    aoMudar(window.matchMedia("(min-width: 961px)"), function (m) { if (m.matches) abrirMenu(false); });
   }
 
   /* Catálogo do rodapé: fechado em telemóvel, aberto em ecrãs maiores ---- */
@@ -77,7 +149,7 @@
     catalogo.forEach(function (d) { d.open = !ecraPequeno.matches; });
   }
   ajustarCatalogo();
-  if (ecraPequeno.addEventListener) ecraPequeno.addEventListener("change", ajustarCatalogo);
+  aoMudar(ecraPequeno, ajustarCatalogo);
 
   /* Ano no rodapé -------------------------------------------------------- */
   document.querySelectorAll("[data-ano]").forEach(function (el) {
@@ -118,38 +190,6 @@
     heroIniciar();
   }
 
-
-  /* Animações ao fazer scroll ------------------------------------------- */
-  var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revelar = document.querySelectorAll("[data-revelar]");
-  var mvvItens = document.querySelectorAll(".mvv-item");
-
-  if (reduzir || !("IntersectionObserver" in window)) {
-    revelar.forEach(function (el) { el.classList.add("visivel"); });
-    mvvItens.forEach(function (el) { el.classList.add("visivel"); });
-  } else {
-    // Elementos genéricos: aparecem um de cada vez ao entrar no ecrã
-    var obs = new IntersectionObserver(function (entradas) {
-      var visiveis = entradas.filter(function (e) { return e.isIntersecting; });
-      visiveis.forEach(function (e, i) {
-        e.target.style.setProperty("--atraso", (i * 140) + "ms");
-        e.target.classList.add("visivel");
-        obs.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
-    revelar.forEach(function (el) { obs.observe(el); });
-
-    // Missão, visão e valores: aparecem uma de cada vez quando a secção entra no ecrã
-    var mvvGrelha = document.querySelector(".mvv-grelha");
-    if (mvvGrelha) {
-      var obsMvv = new IntersectionObserver(function (entradas) {
-        if (!entradas[0].isIntersecting) return;
-        mvvItens.forEach(function (el, i) { setTimeout(function () { el.classList.add("visivel"); }, i * 350); });
-        obsMvv.disconnect();
-      }, { threshold: 0.3 });
-      obsMvv.observe(mvvGrelha);
-    }
-  }
 
   /* Obras: destaca a secção visível na barra de navegação ---------------- */
   var navLinks = document.querySelectorAll(".seccoes-nav a");

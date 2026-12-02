@@ -72,11 +72,17 @@ function mostrarUtilizador(user) {
     $$(".perfil-email").forEach((el) => (el.textContent = user ? user.email : ""));
   }
 
+  // blocos de login na página de contacto
+  $$("[data-login-fora]").forEach((el) => (el.hidden = dentro));
+  $$("[data-login-dentro]").forEach((el) => (el.hidden = !dentro));
+  $$(".perfil-nome").forEach((el) => (el.textContent = nome));
+  $$(".perfil-email").forEach((el) => (el.textContent = user ? user.email : ""));
+
   // preenche formulários com os dados da conta
   if (user) {
     const campoNome = $("#nome");
     const campoEmail = $("#email");
-    if (campoNome && !campoNome.value) campoNome.value = user.displayName || "";
+    if (campoNome && !campoNome.value) campoNome.value = user.displayName || user.email || "";
     if (campoEmail && !campoEmail.value) campoEmail.value = user.email || "";
   }
 }
@@ -107,6 +113,7 @@ async function iniciar() {
 
   const conta = $(".conta");
   if (conta) conta.hidden = false;
+  $$("[data-google-bloco]").forEach((el) => (el.hidden = false));
   ligarPainelConta();
 
   // Entrar: janela da Google; se o browser bloquear, usa redireccionamento.
@@ -131,7 +138,10 @@ async function iniciar() {
 
   fb.getRedirectResult(auth).catch((e) => mostrarErro(e.code));
 
-  $$(".conta-sair").forEach((b) => b.addEventListener("click", () => fb.signOut(auth)));
+  $$(".conta-sair").forEach((b) => b.addEventListener("click", async () => {
+    await fb.signOut(auth);
+    ["#nome", "#email"].forEach((s) => { const c = $(s); if (c) c.value = ""; });
+  }));
 
   fb.onAuthStateChanged(auth, mostrarUtilizador);
 }
