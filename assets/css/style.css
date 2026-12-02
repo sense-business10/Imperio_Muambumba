@@ -878,7 +878,7 @@ html.bloqueado { overflow: hidden; }
     linear-gradient(0deg, rgba(16,18,21,.55) 0%, rgba(16,18,21,0) 260px);
 }
 .hero-v2-grelha {
-  width: 100%; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center;
+  width: 100%; display: grid; grid-template-columns: minmax(0, 760px); gap: clamp(32px, 4vw, 64px); align-items: center;
   padding-top: calc(var(--topo-altura) + clamp(32px, 6vh, 72px)); padding-bottom: clamp(120px, 16vh, 170px);
 }
 .hero-v2-sobre { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--laranja-claro); margin-bottom: 18px; }
@@ -1250,6 +1250,86 @@ html.bloqueado { overflow: hidden; }
   .grelha-reclames .obra figcaption { padding-top: 10px; }
   .grelha-reclames .obra figcaption strong { font-size: 14px; }
   .grelha-reclames .obra figcaption span { font-size: 12.5px; }
+}
+
+/* ==========================================================================
+   Linguagem visual do hero aplicada a todo o site
+   Títulos em Archivo forte, botões arredondados, cartões e fotos com
+   cantos arredondados, sobretítulos laranja.
+   ========================================================================== */
+:root {
+  --f-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --raio: 16px;
+  --raio-pequeno: 10px;
+  --corte: 0px;
+}
+
+/* Títulos */
+.titulo-1 { font-weight: 700; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -.02em; }
+.titulo-2 { font-weight: 700; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; letter-spacing: -.015em; }
+.sobretitulo { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--laranja-escuro); margin-bottom: 12px; }
+.pedido-topo .trilho { letter-spacing: .02em; }
+
+/* Botões arredondados */
+.btn { border-radius: 999px; padding-inline: 24px; }
+.topo-cta { border-radius: 999px; }
+.filtro, .chip span, .indice-areas a { border-radius: 999px; }
+
+/* Fotos e cartões com cantos arredondados (sem canto cortado) */
+.corte, .obra-moldura, .seccao-cartao, .pedido-cartao, .expo-foto img { clip-path: none !important; border-radius: var(--raio); }
+.obra-moldura { overflow: hidden; }
+.srv-cartao, .cliente, .stands-destaque, .ev-servicos, .pedido-bloco, .dados { border-radius: var(--raio); }
+.srv-icone { border-radius: 12px; }
+.cliente-inicial { border-radius: 12px; }
+.atalho { border-radius: var(--raio-pequeno); }
+.mapa { border-radius: var(--raio); overflow: hidden; }
+.pedido-lado .mapa iframe { display: block; }
+.campo input, .campo select, .campo textarea { border-radius: var(--raio-pequeno); }
+.contactos-painel, .conta-painel { border-radius: 14px; }
+.contactos-painel::before { display: none; }
+.dividido img, .area-foto img, .hero-foto img { border-radius: var(--raio); }
+.mvv-item { border-bottom-width: 0; }
+.mvv-item::after { border-radius: 2px; }
+.whatsapp { border-radius: 999px; }
+.btn-google { border-radius: 999px; }
+
+/* Ajustes de tamanho dos títulos que usavam a letra condensada */
+.srv-cartao h3 { font-weight: 700; font-size: clamp(19px, 1.6vw, 22px); letter-spacing: -.01em; }
+.seccao-cartao strong { font-weight: 700; font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -.01em; }
+.mvv-item h3 { font-weight: 700; font-size: 22px; letter-spacing: .08em; }
+.expo-nome { font-weight: 800; font-size: clamp(44px, 6vw, 88px); line-height: .95; letter-spacing: -.03em; }
+.stands-destaque h3, .ev-expo-nome { font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); line-height: .95; letter-spacing: -.03em; }
+.cta-slogan { font-weight: 600; font-size: 14px; letter-spacing: .16em; }
+.rodape .rodape-trabalhos h2 { font-weight: 700; font-size: 26px; letter-spacing: -.01em; }
+.trabalho h3 { font-weight: 600; font-size: 16px; }
+.rodape-slogan { font-weight: 600; font-size: 17px; letter-spacing: .02em; }
+.pedido-bloco h2, .ev-servicos h3 { font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+.citacao { font-weight: 500; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.3; letter-spacing: -.01em; }
+.area-cabeca .titulo-2 { font-size: clamp(24px, 2.4vw, 32px); }
+.passos li::before { border-radius: 50%; font-family: var(--f-texto); font-size: 14px; }
+.cliente-inicial { font-size: 22px; }
+.letreiro { display: none; }
+.hero-v2 { min-height: min(92svh, 860px); }
+.hero-v2-grelha { padding-bottom: clamp(96px, 13vh, 130px); }
+.hero-controlos { bottom: clamp(28px, 5vh, 44px); }
+.mvv { padding-block: clamp(64px, 8vw, 104px) clamp(72px, 9vw, 120px); }
+.atalhos-hero + .mvv { padding-top: clamp(64px, 8vw, 104px); }
+.seccao-cartao::before { background: linear-gradient(0deg, rgba(16,18,21,.94) 0%, rgba(16,18,21,.7) 45%, rgba(16,18,21,.1) 80%); }
+
+@media (max-width: 960px) {
+  .menu > li > a:not(.btn) { font-weight: 700; font-size: 24px; letter-spacing: -.01em; }
+}
+@media (max-width: 600px) {
+  :root { --raio: 14px; }
+  .titulo-1 { font-size: clamp(30px, 8.6vw, 38px); }
+  .titulo-2 { font-size: clamp(25px, 7vw, 32px); }
+  .srv-cartao h3 { font-size: 15.5px; }
+  .seccao-cartao strong { font-size: 17px; }
+  .mvv-item h3 { font-size: 19px; }
+  .expo-nome { font-size: clamp(40px, 12vw, 56px); }
+  .hero-v2-grelha { padding-bottom: 96px; }
+  .hero-controlos { bottom: 24px; }
+  .mvv { padding-block: 56px 72px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
