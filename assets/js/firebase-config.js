@@ -16,8 +16,8 @@
    ========================================================================== */
 
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyB0KHCqZt6g7jTKJqw8EruYIepffQwyXa4",
+  authDomain: "imperio-muambumba.firebaseapp.com",
+  projectId: "imperio-muambumba",
+  appId: "1:341227871123:web:d92bc137a6e61d88a32666"
 };
