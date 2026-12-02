@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Área de cliente | Império Muambumba</title>
-  <meta name="description" content="Área de cliente da Império Muambumba: entre com a sua conta Google para pedir orçamentos mais depressa.">
+  <title>Iniciar sessão | Império Muambumba</title>
+  <meta name="description" content="Inicie sessão na Império Muambumba com a sua conta Google para pedir orçamentos mais depressa.">
   <meta name="theme-color" content="#25282C">
   <meta name="robots" content="noindex">
-  <meta property="og:title" content="Área de cliente | Império Muambumba">
-  <meta property="og:description" content="Área de cliente da Império Muambumba: entre com a sua conta Google para pedir orçamentos mais depressa.">
+  <meta property="og:title" content="Iniciar sessão | Império Muambumba">
+  <meta property="og:description" content="Inicie sessão na Império Muambumba com a sua conta Google para pedir orçamentos mais depressa.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sense-business10.github.io/Imperio_Muambumba/assets/img/hero-faculdade.jpg">
   <link rel="icon" href="assets/img/logo-coroa.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,600;100,700;100,800;125,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=24d7fe03">
 </head>
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
@@ -51,13 +51,14 @@
         <li class="menu-extra"><a href="tel:+244923568674">+244 923 568 674</a></li>
         <li class="menu-extra"><a href="mailto:geral@imperio.ao">geral@imperio.ao</a></li>
         <li class="menu-extra"><a href="expo-jovem.html">Expo Jovem</a></li>
+        <li class="menu-extra menu-entrar"><a href="area-cliente.html">Iniciar sessão</a></li>
         <li class="menu-extra menu-conta" hidden><a href="area-cliente.html">Área de cliente</a></li>
         <li class="menu-extra"><a class="btn btn-primario" href="contacto.html#pedido">Pedir orçamento</a></li>
       </ul>
     </nav>
     <div class="topo-acoes">
-      <div class="conta" hidden>
-        <a class="conta-entrar" href="area-cliente.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Entrar</span></a>
+      <div class="conta">
+        <a class="conta-entrar" href="area-cliente.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><small>Olá!</small>Iniciar sessão</span></a>
         <button class="conta-botao" type="button" aria-expanded="false" aria-controls="conta-painel" hidden>
           <img class="conta-foto" alt="" width="32" height="32" referrerpolicy="no-referrer"><span class="conta-nome"></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
@@ -76,69 +77,56 @@
   </div>
 </header>
 
-<main id="conteudo">
-<section class="pedido-topo">
-  <img class="pedido-topo-foto" src="assets/img/hero-endiama.jpg" alt="" aria-hidden="true">
+<main id="conteudo" class="login-pagina">
   <div class="container">
-    <p class="trilho"><a href="index.html">Início</a> / Área de cliente</p>
-    <h1 class="titulo-1">Área de cliente</h1>
-    <p class="lead">Entre com a sua conta Google para pedir orçamentos com os seus dados já preenchidos.</p>
-  </div>
-</section>
-<section class="pedido area-cliente">
-  <div class="container pedido-grelha">
 
-    <div class="pedido-cartao" id="area-fora">
-      <h2 class="titulo-2">Entrar</h2>
-      <p class="area-texto">Use a sua conta Google. Não precisa de criar palavra-passe.</p>
-      <button type="button" class="btn-google" data-entrar-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com Google</span></button>
-      <p class="area-erro" role="alert" hidden></p>
-      <p class="area-indisponivel" hidden>A área de cliente estará disponível em breve. Entretanto, pode <a href="contacto.html#pedido">pedir orçamento</a> ou falar connosco pelo <a href="https://wa.me/244923568674" target="_blank" rel="noopener">WhatsApp</a>.</p>
-      <ul class="area-vantagens">
-        <li>Pedidos de orçamento com nome e email preenchidos</li>
-        <li>Acesso rápido aos contactos da equipa</li>
-        <li>Sessão guardada neste dispositivo até a terminar</li>
-      </ul>
-      <p class="nota">Recebemos apenas o seu nome, email e fotografia de perfil do Google. Nunca publicamos nada em seu nome.</p>
+    <div class="login-painel" id="area-fora">
+      <section class="login-col" aria-labelledby="login-titulo">
+        <h1 id="login-titulo">Iniciar sessão</h1>
+        <p class="login-texto">Entre com a sua conta Google. É rápido e não precisa de palavra-passe.</p>
+        <button type="button" class="btn-google btn-google-largo" data-entrar-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com Google</span></button>
+        <p class="area-erro" role="alert" hidden></p>
+        <p class="login-nota">Recebemos apenas o seu nome, email e fotografia de perfil. Nunca publicamos nada em seu nome.</p>
+      </section>
+      <section class="login-col" aria-labelledby="sem-conta-titulo">
+        <h2 id="sem-conta-titulo">Ainda não tem conta?</h2>
+        <p class="login-texto">Não precisa de criar uma. Ao entrar com Google pela primeira vez, a sua área de cliente fica pronta.</p>
+        <ul class="area-vantagens">
+          <li>Pedidos de orçamento com os seus dados já preenchidos</li>
+          <li>Contacto directo com a equipa</li>
+          <li>Sessão guardada neste dispositivo</li>
+        </ul>
+        <a class="btn-pill btn-pill-contorno" href="contacto.html#pedido">Pedir orçamento sem conta</a>
+      </section>
     </div>
 
-    <div class="pedido-cartao" id="area-dentro" hidden>
-      <div class="perfil">
-        <img class="perfil-foto" alt="" width="64" height="64" referrerpolicy="no-referrer">
-        <div><h2 class="titulo-2 perfil-nome"></h2><p class="perfil-email"></p></div>
-      </div>
-      <h3 class="area-sub">Novo pedido de orçamento</h3>
-      <form class="formulario" id="form-contacto" novalidate>
-        <input type="hidden" id="nome" name="nome">
-        <input type="hidden" id="email" name="email">
-        <fieldset class="campo inteiro chips">
-          <legend>Que tipo de trabalho precisa?</legend>
-          <div class="chips-lista"><label class="chip"><input type="radio" name="area" value="Urbanismo, Paisagismo e Mobiliário Urbano"><span>Urbanismo e paisagismo</span></label><label class="chip"><input type="radio" name="area" value="Fachadas e Revestimentos"><span>Fachadas e letreiros</span></label><label class="chip"><input type="radio" name="area" value="Branding e Indústria Gráfica"><span>Branding e gráfica</span></label><label class="chip"><input type="radio" name="area" value="Eventos e Produção"><span>Eventos</span></label><label class="chip"><input type="radio" name="area" value="Imperio Academia"><span>Formação</span></label><label class="chip"><input type="radio" name="area" value="Serviços e Gestão de Projectos"><span>Consultoria e projectos</span></label><label class="chip"><input type="radio" name="area" value="Outro"><span>Outro</span></label></div>
-        </fieldset>
-        <div class="campo"><label for="telefone">Telefone <span aria-hidden="true">*</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="+244" required></div>
-        <div class="campo"><label for="empresa">Empresa ou instituição</label><input id="empresa" name="empresa" type="text" autocomplete="organization"></div>
-        <div class="campo inteiro"><label for="mensagem">Descreva o projecto <span aria-hidden="true">*</span></label><textarea id="mensagem" name="mensagem" required placeholder="Local, dimensões, quantidades e prazo pretendido"></textarea></div>
-        <div class="pedido-enviar inteiro">
-          <button class="btn btn-whatsapp" type="submit" data-envio="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Enviar por WhatsApp</button>
-          <button class="btn btn-contorno-escuro" type="submit" data-envio="email">Enviar por email</button>
+    <div class="login-painel login-dentro" id="area-dentro" hidden>
+      <section class="login-col login-col-larga" aria-labelledby="ola-titulo">
+        <div class="perfil">
+          <img class="perfil-foto" alt="" width="56" height="56" referrerpolicy="no-referrer">
+          <div><h1 id="ola-titulo">Olá, <span class="conta-nome"></span></h1><p class="perfil-email"></p></div>
           <button class="btn-texto conta-sair" type="button">Terminar sessão</button>
         </div>
-        <p class="estado" role="status" aria-live="polite"></p>
-      </form>
+        <h2 class="area-sub">Novo pedido de orçamento</h2>
+        <form class="formulario" id="form-contacto" novalidate>
+          <input type="hidden" id="nome" name="nome">
+          <input type="hidden" id="email" name="email">
+          <fieldset class="campo inteiro chips">
+            <legend>Tipo de trabalho</legend>
+            <div class="chips-lista"><label class="chip"><input type="radio" name="area" value="Urbanismo, Paisagismo e Mobiliário Urbano"><span>Urbanismo e paisagismo</span></label><label class="chip"><input type="radio" name="area" value="Fachadas e Revestimentos"><span>Fachadas e letreiros</span></label><label class="chip"><input type="radio" name="area" value="Branding e Indústria Gráfica"><span>Branding e gráfica</span></label><label class="chip"><input type="radio" name="area" value="Eventos e Produção"><span>Eventos</span></label><label class="chip"><input type="radio" name="area" value="Imperio Academia"><span>Formação</span></label><label class="chip"><input type="radio" name="area" value="Serviços e Gestão de Projectos"><span>Consultoria e projectos</span></label><label class="chip"><input type="radio" name="area" value="Outro"><span>Outro</span></label></div>
+          </fieldset>
+          <div class="campo"><label for="telefone">Telefone <span aria-hidden="true">*</span></label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="+244" required></div>
+          <div class="campo inteiro"><label for="mensagem">O que precisa? <span aria-hidden="true">*</span></label><textarea id="mensagem" name="mensagem" required placeholder="Local, dimensões, quantidades e prazo"></textarea></div>
+          <div class="pedido-enviar inteiro">
+            <button class="btn btn-whatsapp" type="submit" data-envio="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Enviar por WhatsApp</button>
+            <button class="btn btn-contorno-escuro" type="submit" data-envio="email">Enviar por email</button>
+          </div>
+          <p class="estado" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </div>
 
-    <aside class="pedido-lado" aria-label="Contactos">
-      <div class="pedido-bloco">
-        <h2>Prefere falar já?</h2>
-        <ul class="atalhos">
-          <li><a class="atalho" href="tel:+244923568674"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><strong>Ligar</strong>+244 923 568 674</span></a></li>
-          <li><a class="atalho atalho-wa" href="https://wa.me/244923568674" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span><strong>WhatsApp</strong>Resposta mais rápida</span></a></li>
-          <li><a class="atalho" href="mailto:geral@imperio.ao"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><strong>Email</strong>geral@imperio.ao</span></a></li>
-        </ul>
-      </div>
-    </aside>
   </div>
-</section>
 </main>
 <footer class="rodape">
   <div class="container">
@@ -181,7 +169,7 @@
   </div>
 </footer>
 <a class="whatsapp" href="https://wa.me/244923568674?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>WhatsApp</span></a>
-<script src="assets/js/main.js" defer></script>
-<script type="module" src="assets/js/auth.js"></script>
+<script src="assets/js/main.js?v=24d7fe03" defer></script>
+<script type="module" src="assets/js/auth.js?v=24d7fe03"></script>
 </body>
 </html>

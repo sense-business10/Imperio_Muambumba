@@ -2,7 +2,6 @@
    Carregado como módulo em todas as páginas. Não faz nada até o
    firebase-config.js estar preenchido. */
 
-import { firebaseConfig } from "./firebase-config.js";
 
 const FIREBASE_VERSAO = "10.12.2";
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -61,6 +60,7 @@ function mostrarUtilizador(user) {
     if (foto) img.src = foto;
   });
   $$(".menu-conta").forEach((el) => (el.hidden = !dentro));
+  $$(".menu-entrar").forEach((el) => (el.hidden = dentro));
 
   // página Área de cliente
   const fora = $("#area-fora");
@@ -88,14 +88,22 @@ function mostrarUtilizador(user) {
 }
 
 async function iniciar() {
+  // a versão (?v=) evita que o browser use uma cópia antiga da configuração
+  const versao = new URL(import.meta.url).search;
+  const { firebaseConfig } = await import("./firebase-config.js" + versao);
   const configurado = firebaseConfig && firebaseConfig.apiKey;
+  $$("[data-google-bloco]").forEach((el) => (el.hidden = false));
 
   if (!configurado) {
-    // Ainda sem projecto Firebase: o site funciona normalmente, sem login.
-    $$("[data-entrar-google]").forEach((b) => (b.hidden = true));
-    const aviso = $(".area-indisponivel");
-    if (aviso) aviso.hidden = false;
-    console.info("[Império] Login com Google desactivado: preencha assets/js/firebase-config.js (ver README).");
+    // Ainda sem projecto Firebase: o botão mostra um aviso em vez de falhar.
+    $$("[data-entrar-google]").forEach((b) => b.addEventListener("click", () => {
+      const erro = b.parentElement.querySelector(".area-erro") || $(".area-erro");
+      if (erro) {
+        erro.textContent = "O início de sessão com Google está a ser activado. Entretanto, pode pedir orçamento sem conta.";
+        erro.hidden = false;
+      }
+    }));
+    console.info("[Império] Login com Google por activar: preencha assets/js/firebase-config.js (ver README).");
     return;
   }
 
@@ -113,7 +121,6 @@ async function iniciar() {
 
   const conta = $(".conta");
   if (conta) conta.hidden = false;
-  $$("[data-google-bloco]").forEach((el) => (el.hidden = false));
   ligarPainelConta();
 
   // Entrar: janela da Google; se o browser bloquear, usa redireccionamento.
@@ -148,7 +155,7 @@ async function iniciar() {
 
 iniciar().catch((e) => {
   console.error("[Império] Erro ao iniciar o login:", e);
-  const aviso = $(".area-indisponivel");
-  if (aviso) aviso.hidden = false;
-  $$("[data-entrar-google]").forEach((b) => (b.hidden = true));
+  $$(".area-erro").forEach((el) => {
+    el.textContent = "Não foi possível ligar ao Google agora. Tente mais tarde ou peça orçamento sem conta.";
+  });
 });

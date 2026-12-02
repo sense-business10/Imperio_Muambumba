@@ -76,7 +76,11 @@
 
   /* Altura real do cabeçalho, para o hero ocupar exactamente o ecrã ---- */
   var topo = document.querySelector(".topo");
-  function medirTopo() { if (topo) document.documentElement.style.setProperty("--topo-altura", topo.offsetHeight + "px"); }
+  function medirTopo() {
+    if (!topo) return;
+    var h = topo.offsetHeight;
+    if (h > 40 && h < 160) document.documentElement.style.setProperty("--topo-altura", h + "px");
+  }
   medirTopo();
   window.addEventListener("resize", medirTopo);
 
@@ -150,6 +154,21 @@
   }
   ajustarCatalogo();
   aoMudar(ecraPequeno, ajustarCatalogo);
+
+  /* Voltar atrás / à frente no browser ------------------------------------
+     O Safari guarda a página "congelada". Ao voltar, repomos o estado:
+     menus fechados, página desbloqueada, cabeçalho medido de novo. */
+  window.addEventListener("pageshow", function (e) {
+    raiz.classList.remove("bloqueado", "menu-aberto");
+    Array.prototype.forEach.call(document.querySelectorAll("[inert]"), function (el) { el.removeAttribute("inert"); });
+    if (menu) menu.classList.remove("aberto");
+    if (botao) { botao.setAttribute("aria-expanded", "false"); botao.setAttribute("aria-label", "Abrir menu"); }
+    var cx = document.querySelector(".contactos.aberto"); if (cx) cx.classList.remove("aberto");
+    medirTopo();
+    // rede de segurança: se o topo da página inicial ficar com um tamanho anormal, recarrega
+    var h = document.querySelector(".hero-v2");
+    if (e.persisted && h && h.getBoundingClientRect().height > window.innerHeight * 1.6) window.location.reload();
+  });
 
   /* Ano no rodapé -------------------------------------------------------- */
   document.querySelectorAll("[data-ano]").forEach(function (el) {

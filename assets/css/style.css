@@ -287,8 +287,8 @@ button { font: inherit; }
   min-height: 600px; max-height: 1080px;
 }
 .hero-foto-full .hero-ff-conteudo { padding-top: calc(var(--topo-altura) + 24px); }
-.slides { position: absolute; inset: 0; z-index: -2; }
-.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.4s ease; }
+.slides { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: -2; overflow: hidden; }
+.slide { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; margin: 0; opacity: 0; transition: opacity 1.4s ease; }
 .slide.ativo { opacity: 1; }
 .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
 .slide.ativo img { animation: kenburns 9s ease-out forwards; }
@@ -1366,6 +1366,42 @@ html.bloqueado { overflow: hidden; }
 @media (max-width: 600px) {
   .pedido-v2 .pedido-cartao { padding: 22px 18px; }
   .login-bloco .btn-google { max-width: none; }
+}
+
+/* Hero: tamanho estável em todos os browsers (Safari incluído) */
+.hero-v2 { min-height: 560px; min-height: min(92vh, 860px); min-height: min(92svh, 860px); }
+.hero-v2-grelha { padding-top: calc(var(--topo-altura, 85px) + clamp(32px, 6vh, 72px)); }
+.hero-v2 .slide img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Cabeçalho: "Olá! Iniciar sessão" */
+.conta-entrar { gap: 10px; line-height: 1.15; }
+.conta-entrar svg { width: 24px; height: 24px; }
+.conta-entrar span { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; color: var(--branco); white-space: nowrap; }
+.conta-entrar small { font-size: 12px; font-weight: 500; color: #B7BBBE; }
+@media (min-width: 961px) and (max-width: 1240px) { .conta-entrar span { display: none; } }
+
+/* Página Iniciar sessão (inspirada na Worten, com o design do site) */
+.login-pagina { background: var(--aluminio-claro); padding-block: clamp(40px, 6vw, 80px); }
+.login-painel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--branco); border: 1px solid #DDE0E2; border-radius: var(--raio); box-shadow: 0 20px 50px rgba(20,22,25,.06); }
+.login-col { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; align-items: flex-start; }
+.login-col + .login-col { border-left: 1px solid #E4E6E7; }
+.login-col h1, .login-col h2 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.015em; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #E4E6E7; align-self: stretch; }
+.login-col h1 { color: var(--laranja-escuro); }
+.login-col .login-texto { margin-bottom: 22px; color: var(--grafite-2); }
+.btn-google-largo { width: 100%; min-height: 54px; }
+.login-nota { margin-top: 18px; font-size: 13.5px; color: var(--cinza-texto); }
+.login-col .area-vantagens { margin: 0 0 26px; padding-top: 0; border-top: 0; }
+.login-col .area-erro { margin-top: 14px; border-radius: 10px; align-self: stretch; }
+.login-dentro { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
+.login-dentro .perfil { align-self: stretch; }
+.login-dentro .perfil > div { flex: 1; }
+.login-dentro .perfil h1 { font-size: clamp(22px, 2.2vw, 28px); color: var(--grafite); border: 0; padding: 0; margin: 0; }
+.login-dentro .formulario { align-self: stretch; }
+.menu-entrar[hidden], .menu-conta[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .login-painel { grid-template-columns: minmax(0, 1fr); }
+  .login-col + .login-col { border-left: 0; border-top: 1px solid #E4E6E7; }
+  .login-dentro .perfil { flex-wrap: wrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
